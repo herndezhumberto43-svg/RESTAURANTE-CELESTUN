@@ -1,0 +1,7 @@
+# La Fondita de Celestún · Página web
+
+- `index.html`: la página completa en un solo archivo (fotos incluidas). Ábrela en cualquier navegador.
+- `src/template.html` + `src/img/`: código fuente. Ejecuta `python3 src/build.py` para regenerar `index.html`.
+- `capturas/`: capturas del proceso de diseño.
+
+La información (menú, precios, horario, dirección, opiniones y fotos) se tomó del perfil de Google Maps del restaurante que aparece en el video.

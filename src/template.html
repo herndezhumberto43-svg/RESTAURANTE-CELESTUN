@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Fondita de Celestún · Marisquería en Mérida, Yucatán</title>
+<meta name="description" content="La Fondita de Celestún, marisquería en Mérida, Yucatán. Abierto todos los días de 12:00 a 6:00 p.m. Calle 43-B 391, El Porvenir. Arma tu pedido en línea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a3566; --navy2:#0d4a8a; --sea:#0aa6c2; --turq:#27d3c3; --foam:#e9fbfb;
+  --sand:#f7e7bf; --sand2:#efd59a; --coral:#ff6a48; --sun:#ffc83a; --green:#18a058;
+  --ink:#10263f; --muted:#5b6b7d; --card:#ffffff; --r:20px;
+  --shadow:0 12px 30px -12px rgba(10,53,102,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:var(--foam);overflow-x:hidden;line-height:1.5}
+h1,h2,h3,.display{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.05}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.35s}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:72px}
+.nav.scrolled{background:rgba(10,53,102,.92);backdrop-filter:blur(10px);box-shadow:0 6px 24px -10px rgba(0,0,0,.4)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:'Baloo 2';font-weight:800;font-size:1.25rem;letter-spacing:.3px}
+.brand .shell{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.navlinks{display:flex;gap:4px;margin-left:auto}
+.navlinks a{color:#fff;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;transition:.2s;font-size:.95rem}
+.navlinks a:hover{background:rgba(255,255,255,.16)}
+.plate-btn{position:relative;width:54px;height:54px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(0,0,0,.45),inset 0 -4px 0 rgba(0,0,0,.12);transition:transform .2s}
+.plate-btn:hover{transform:rotate(-12deg) scale(1.06)}
+.plate-btn svg{width:36px;height:36px}
+.plate-btn .badge{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;font-size:.8rem;display:grid;place-items:center;border:2px solid #fff;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.plate-btn .badge.on{transform:scale(1)}
+.plate-btn.bump{animation:bump .6s}
+@keyframes bump{0%,100%{transform:scale(1)}30%{transform:scale(1.25) rotate(-14deg)}60%{transform:scale(.92) rotate(8deg)}}
+.burger{display:none;color:#fff;font-size:1.6rem;margin-left:auto}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;background:linear-gradient(180deg,#5fd4f0 0%,#9be7f2 38%,#ffe3a8 70%,#ffd27a 100%);overflow:hidden;display:flex;align-items:center;padding:110px 0 190px}
+.sun{position:absolute;top:12%;right:12%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#fff6c9 0%,#ffd84d 55%,#ffb627 100%);box-shadow:0 0 80px 30px rgba(255,214,77,.55);animation:sunpulse 6s ease-in-out infinite}
+@keyframes sunpulse{50%{transform:scale(1.07);box-shadow:0 0 110px 45px rgba(255,214,77,.6)}}
+.cloud{position:absolute;height:40px;background:#fff;border-radius:40px;opacity:.85;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:50px;height:50px;top:-24px;left:22px}
+.cloud::after{width:36px;height:36px;top:-16px;left:62px}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.bird{position:absolute;font-size:22px;color:var(--navy);animation:fly 18s linear infinite;opacity:.6}
+@keyframes fly{from{transform:translate(-60px,0)}50%{transform:translate(50vw,-30px)}to{transform:translate(110vw,10px)}}
+.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;background:#fff;padding:8px 16px 8px 12px;border-radius:999px;font-weight:800;box-shadow:var(--shadow);font-size:.95rem}
+.status .dot{width:12px;height:12px;border-radius:50%;background:#bbb;position:relative}
+.status.open .dot{background:#18c25a}
+.status.open .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #18c25a;animation:ping 1.6s infinite}
+.status.closed .dot{background:var(--coral)}
+@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);color:var(--navy);margin:18px 0 6px;font-weight:800;text-shadow:0 3px 0 rgba(255,255,255,.6)}
+.hero h1 span{display:block;color:var(--coral);font-size:.55em;letter-spacing:1px}
+.hero .kicker{font-weight:800;color:var(--navy2);text-transform:uppercase;letter-spacing:3px;font-size:.85rem}
+.slogan{font-size:1.25rem;max-width:520px;margin:14px 0 26px;color:#123a5f;font-weight:600}
+.slogan em{font-style:normal;background:linear-gradient(transparent 60%,rgba(255,200,58,.8) 60%)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:800;text-decoration:none;transition:.25s;font-size:1rem}
+.btn-main{background:var(--navy);color:#fff;box-shadow:0 10px 20px -8px rgba(10,53,102,.7)}
+.btn-main:hover{background:var(--coral);transform:translateY(-3px)}
+.btn-ghost{background:#fff;color:var(--navy)}
+.btn-ghost:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.stats{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:18px;padding:12px 18px;min-width:130px}
+.stat b{font-family:'Baloo 2';font-size:1.8rem;color:var(--navy);display:block;line-height:1}
+.stat small{color:var(--muted);font-weight:700}
+.porthole{position:relative;justify-self:center;width:min(380px,80vw);aspect-ratio:1;border-radius:50%;padding:14px;background:conic-gradient(var(--navy) 0 25%,#fff 0 50%,var(--navy) 0 75%,#fff 0);animation:spin 40s linear infinite;box-shadow:0 25px 50px -20px rgba(10,53,102,.7)}
+.porthole img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid #fff;animation:spin 40s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.porthole .tag{position:absolute;bottom:4%;left:-8%;background:var(--coral);color:#fff;font-weight:800;padding:10px 16px;border-radius:14px;transform:rotate(-8deg);box-shadow:var(--shadow);animation:spin 40s linear infinite reverse;font-size:.95rem}
+.waves{position:absolute;left:0;bottom:-2px;width:100%;height:200px;z-index:2}
+.waves .w{position:absolute;bottom:0;width:200%;height:100%;background-repeat:repeat-x;background-position:0 bottom;animation:wave linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+.bubbles span{position:absolute;bottom:-20px;border-radius:50%;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);animation:rise linear infinite;z-index:2}
+@keyframes rise{to{transform:translateY(-260px) translateX(20px);opacity:0}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--navy);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:800;font-size:1.05rem;position:relative;z-index:3}
+.marquee .track{display:inline-flex;gap:46px;animation:mq 34s linear infinite;padding-left:46px}
+.marquee .track span{display:inline-flex;align-items:center;gap:10px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.sec{padding:90px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head .kicker{color:var(--coral);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.85rem}
+.sec-head h2{font-size:clamp(2.1rem,4.5vw,3.3rem);color:var(--navy);margin-top:6px}
+.sec-head p{color:var(--muted);max-width:620px;margin:10px auto 0;font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* visit */
+.visit{background:linear-gradient(180deg,var(--foam),#fff)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.vcard{background:#fff;border-radius:var(--r);padding:26px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.3s}
+.vcard:hover{transform:translateY(-6px) rotate(-1deg)}
+.vcard .ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:30px;margin-bottom:14px}
+.vcard h3{font-size:1.3rem;color:var(--navy);margin-bottom:6px}
+.vcard p{color:var(--muted);font-size:.97rem}
+.vcard::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:currentColor;opacity:.07}
+
+/* gallery */
+.gallery{background:var(--sand);overflow:hidden}
+.gallery::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(160,120,50,.18) 1.5px,transparent 1.6px);background-size:18px 18px;pointer-events:none}
+.polas{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.pola{background:#fff;padding:10px 10px 14px;border-radius:6px;box-shadow:0 14px 30px -14px rgba(80,50,10,.5);transition:.35s;cursor:zoom-in}
+.pola:nth-child(odd){transform:rotate(-3deg)}
+.pola:nth-child(even){transform:rotate(2.5deg) translateY(16px)}
+.pola:hover{transform:rotate(0) scale(1.06);z-index:2}
+.pola img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.pola p{font-family:'Baloo 2';font-weight:700;color:var(--navy);text-align:center;margin-top:8px;font-size:1.05rem}
+.pola.big{grid-row:span 2}
+.pola.big img{aspect-ratio:auto;height:calc(100% - 34px)}
+.lightbox{position:fixed;inset:0;background:rgba(6,25,48,.88);display:none;place-items:center;z-index:120;padding:20px}
+.lightbox.on{display:grid;animation:fade .3s}
+.lightbox img{max-width:min(90vw,760px);max-height:80vh;border-radius:14px;border:6px solid #fff}
+@keyframes fade{from{opacity:0}}
+
+/* ---------- MENU ---------- */
+.menu{background:linear-gradient(180deg,#0aa6c2 0%,#0a7fb0 40%,#0a3566 100%);color:#fff;overflow:hidden}
+.menu .sec-head h2{color:#fff}
+.menu .sec-head p{color:#d6f4fb}
+.menu .sec-head .kicker{color:var(--sun)}
+.fish{position:absolute;font-size:34px;animation:swim linear infinite;opacity:.35;pointer-events:none}
+@keyframes swim{from{transform:translateX(-80px) scaleX(-1)}to{transform:translateX(105vw) scaleX(-1)}}
+.toolbar{position:sticky;top:72px;z-index:20;padding:14px 0;margin-bottom:26px;background:rgba(10,110,160,.0);transition:.3s}
+.toolbar.stuck{background:rgba(10,60,110,.93);backdrop-filter:blur(10px);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 8px 6px 18px;max-width:520px;margin:0 auto 14px;box-shadow:var(--shadow)}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:1rem;color:var(--ink);padding:8px 0;background:transparent}
+.search .clr{color:var(--muted);font-size:1.2rem;padding:4px 10px;visibility:hidden}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin;scroll-behavior:smooth}
+.chip{flex:none;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:.9rem;border:2px solid rgba(255,255,255,.25);transition:.2s;white-space:nowrap}
+.chip:hover{background:rgba(255,255,255,.26)}
+.chip.on{background:var(--sun);color:var(--navy);border-color:var(--sun)}
+.cat{margin-bottom:46px;scroll-margin-top:200px}
+.cat-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.cat-title h3{font-size:1.9rem;color:#fff}
+.cat-title .ico{font-size:30px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(8deg)}}
+.cat-title .note{margin-left:auto;font-size:.85rem;color:#bfeaf5;font-weight:700}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.item{background:#fff;color:var(--ink);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;position:relative;transition:.25s;box-shadow:0 10px 22px -14px rgba(0,0,0,.6);overflow:hidden}
+.item:hover{transform:translateY(-4px)}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--turq),var(--sea))}
+.item h4{font-family:'Baloo 2';font-size:1.18rem;font-weight:700;color:var(--navy);line-height:1.15;padding-right:6px}
+.item .desc{color:var(--muted);font-size:.9rem;flex:1}
+.item .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.price{font-family:'Baloo 2';font-weight:800;font-size:1.35rem;color:var(--coral)}
+.price.ask{font-size:.9rem;color:var(--muted);font-family:'Nunito';font-weight:800}
+.add{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-size:1.5rem;font-weight:800;display:grid;place-items:center;transition:.2s;flex:none}
+.add:hover{background:var(--coral);transform:rotate(90deg) scale(1.08)}
+.add.done{background:var(--green)}
+.opt{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--navy2);cursor:pointer;user-select:none;width:max-content}
+.opt input{accent-color:var(--coral);width:17px;height:17px}
+.tagx{position:absolute;top:12px;right:12px;background:var(--sun);color:var(--navy);font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+.item.has-tag h4{padding-right:0;margin-top:18px}
+.empty{text-align:center;padding:50px 0;font-weight:700;font-size:1.1rem;display:none}
+.flyer{position:fixed;z-index:200;width:30px;height:30px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:18px;pointer-events:none;box-shadow:0 6px 14px rgba(0,0,0,.35);transition:transform .75s cubic-bezier(.5,-0.4,.7,1),opacity .75s}
+
+/* ---------- REVIEWS ---------- */
+.reviews{background:#fff}
+.rv-top{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:stretch;margin-bottom:34px}
+.score{background:linear-gradient(140deg,var(--navy),var(--sea));color:#fff;border-radius:26px;padding:30px;text-align:center;box-shadow:var(--shadow)}
+.score b{font-family:'Baloo 2';font-size:5rem;line-height:1}
+.stars{color:var(--sun);font-size:1.6rem;letter-spacing:3px}
+.summary{background:var(--foam);border-radius:26px;padding:28px 30px;border:2px dashed #b6e6ee;display:flex;flex-direction:column;justify-content:center}
+.summary h3{color:var(--navy);font-size:1.5rem;margin-bottom:10px}
+.summary p{color:#2c4560;font-size:1.05rem}
+.summary small{color:var(--muted);margin-top:10px;display:block}
+.carousel{position:relative}
+.track-rv{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 20px;scrollbar-width:none}
+.track-rv::-webkit-scrollbar{display:none}
+.rv{flex:0 0 min(360px,84vw);scroll-snap-align:start;background:#fff;border-radius:22px;padding:24px;box-shadow:0 14px 30px -16px rgba(10,53,102,.45);border:1px solid #e3f1f5;position:relative}
+.rv::before{content:"“";position:absolute;top:-10px;right:18px;font-family:'Baloo 2';font-size:6rem;color:var(--turq);opacity:.35;line-height:1}
+.rv .who{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.rv .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem}
+.rv .who b{display:block;color:var(--navy)}
+.rv .who small{color:var(--muted)}
+.rv .st{color:#f5a700;letter-spacing:2px}
+.rv p{color:#33475e;margin-top:8px}
+.rv .sc{margin-top:12px;font-size:.85rem;font-weight:800;color:var(--sea)}
+.car-btns{display:flex;justify-content:center;gap:12px;margin-top:8px}
+.car-btns button{width:50px;height:50px;border-radius:50%;background:var(--navy);color:#fff;font-size:1.3rem;transition:.2s}
+.car-btns button:hover{background:var(--coral)}
+.owner{margin-top:26px;background:var(--sand);border-radius:20px;padding:18px 22px;display:flex;gap:14px;align-items:center;font-weight:700;color:#5a4420}
+
+/* ---------- HOURS + LOCATION ---------- */
+.hours{background:var(--sand);overflow:hidden}
+.hl-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:26px}
+.panel{background:#fff;border-radius:26px;padding:30px;box-shadow:var(--shadow)}
+.panel h3{color:var(--navy);font-size:1.7rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.clock{font-weight:800;color:var(--sea);margin-bottom:16px}
+.days{list-style:none}
+.days li{display:flex;justify-content:space-between;padding:11px 14px;border-radius:12px;font-weight:700;color:#3a4e63;transition:.2s}
+.days li:nth-child(odd){background:#f6fbfc}
+.days li.today{background:var(--navy);color:#fff;transform:scale(1.03);box-shadow:0 8px 18px -10px rgba(10,53,102,.8)}
+.days li.today span:first-child::after{content:" · hoy";color:var(--sun)}
+.meter{margin-top:18px;background:#e8f4f7;border-radius:999px;height:14px;overflow:hidden;position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--turq),var(--sea));border-radius:999px;transition:width 1s}
+.meter-l{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-weight:700;margin-top:6px}
+.addr{display:grid;gap:12px;margin:14px 0 18px}
+.addr div{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:#2c4560}
+.addr .i{width:38px;height:38px;flex:none;border-radius:12px;background:var(--foam);display:grid;place-items:center;font-size:18px}
+.map{border-radius:20px;overflow:hidden;height:270px;border:4px solid var(--foam);background:#dfeff3}
+.map iframe{width:100%;height:100%;border:0}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btnrow .btn{padding:12px 18px;font-size:.95rem}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{transform:translateY(-3px);background:#ff5530}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--navy);color:#cfe3f5;padding:70px 0 30px;position:relative;overflow:hidden}
+footer .big{font-family:'Baloo 2';font-weight:800;color:#fff;font-size:clamp(1.6rem,3.4vw,2.6rem);max-width:780px;line-height:1.15}
+footer .big em{font-style:normal;color:var(--sun)}
+.fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);font-size:.95rem}
+.fgrid a{color:#fff;text-decoration:none;font-weight:700}
+.foot-wave{position:absolute;top:-1px;left:0;width:100%;height:60px;transform:rotate(180deg)}
+
+/* ---------- ORDER DRAWER ---------- */
+.veil{position:fixed;inset:0;background:rgba(6,25,48,.55);z-index:90;opacity:0;pointer-events:none;transition:.3s}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100vw);background:#fff;z-index:100;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px -20px rgba(0,0,0,.5)}
+.drawer.on{transform:none}
+.dr-head{background:linear-gradient(135deg,var(--navy),var(--sea));color:#fff;padding:22px 22px 46px;position:relative}
+.dr-head h3{font-size:1.8rem;display:flex;align-items:center;gap:10px}
+.dr-head p{color:#cdeef7;font-weight:600}
+.dr-head .x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);font-size:1.3rem;color:#fff}
+.dr-head svg.wv{position:absolute;bottom:-1px;left:0;width:100%;height:30px}
+.dr-body{flex:1;overflow-y:auto;padding:10px 20px 20px}
+.line{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:14px 0;border-bottom:1px dashed #d5e6ec;animation:slidein .35s}
+@keyframes slidein{from{opacity:0;transform:translateX(30px)}}
+.line h5{font-family:'Baloo 2';font-size:1.08rem;color:var(--navy);line-height:1.15}
+.line small{color:var(--muted);font-weight:700}
+.line .lp{font-weight:800;color:var(--coral);text-align:right}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:50%;background:var(--foam);color:var(--navy);font-weight:800;font-size:1.1rem}
+.qty button:hover{background:var(--turq);color:#fff}
+.qty b{min-width:22px;text-align:center}
+.rm{font-size:.8rem;color:var(--muted);font-weight:700;text-decoration:underline;justify-self:end}
+.dr-empty{text-align:center;padding:50px 10px;color:var(--muted)}
+.dr-empty .big-plate{width:130px;margin:0 auto 16px;animation:bob 3s ease-in-out infinite}
+.fields{display:grid;gap:10px;margin-top:16px}
+.fields label{font-weight:800;font-size:.85rem;color:var(--navy)}
+.fields input,.fields textarea{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:2px solid #d5e6ec;outline:0;transition:.2s;resize:vertical}
+.fields input:focus,.fields textarea:focus{border-color:var(--sea)}
+.dr-foot{padding:18px 20px 22px;border-top:1px solid #e3eef2;background:#fbfeff}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;color:var(--navy)}
+.total b{font-family:'Baloo 2';font-size:2rem;color:var(--coral)}
+.cash{display:flex;gap:8px;align-items:center;background:#fff6dd;color:#7a5a10;font-weight:700;font-size:.88rem;padding:10px 12px;border-radius:12px;margin:10px 0 12px}
+.pend{font-size:.82rem;color:var(--muted);font-weight:700;margin-top:2px}
+.send{width:100%;justify-content:center;background:var(--green);color:#fff;font-size:1.05rem}
+.send:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.send[disabled]{opacity:.45;pointer-events:none}
+.mini-row{display:flex;gap:8px;margin-top:8px}
+.mini-row .btn{flex:1;justify-content:center;padding:11px 10px;font-size:.9rem;background:var(--foam);color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,calc(100% + 40px));background:var(--navy);color:#fff;padding:13px 22px;border-radius:999px;font-weight:800;z-index:300;transition:.4s cubic-bezier(.3,1.5,.5,1);box-shadow:var(--shadow);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translate(-50%,0)}
+.fab{position:fixed;right:20px;bottom:20px;z-index:60;display:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:920px){
+  .hero-grid,.rv-top,.hl-grid{grid-template-columns:1fr}
+  .porthole{width:min(300px,70vw)}
+  .polas{grid-template-columns:repeat(2,1fr)}
+  .pola.big{grid-row:auto}.pola.big img{aspect-ratio:4/3;height:auto}
+  .navlinks{position:fixed;top:72px;left:0;right:0;flex-direction:column;background:rgba(10,53,102,.97);padding:14px;transform:translateY(-140%);transition:.35s}
+  .navlinks.on{transform:none}
+  .burger{display:block}
+  .nav .plate-btn{margin-left:6px}
+  .sun{width:100px;height:100px;right:6%;top:9%}
+}
+@media (max-width:560px){
+  .hero{padding-top:96px}
+  .brand{font-size:1.02rem}.brand .shell{width:32px;height:32px}
+  .sun{width:70px;height:70px;top:auto;bottom:34%;right:4%;opacity:.8}
+  .stat b{font-size:1.2rem;white-space:nowrap}.stat{padding:10px 12px}
+  .hero h1{font-size:2.6rem}
+  .stat{min-width:0;flex:1}
+  .cat-title .note{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="plate" viewBox="0 0 64 64">
+    <!-- fork -->
+    <path d="M9 8v14c0 3 2 5 4 5.5V56a2.5 2.5 0 0 0 5 0V27.5c2-.5 4-2.5 4-5.5V8" fill="none" stroke="#0a3566" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M15.5 8v12" stroke="#0a3566" stroke-width="3" stroke-linecap="round"/>
+    <!-- knife -->
+    <path d="M50 56V36c-3-1-4-4-4-10 0-9 3-17 6.5-18.5V56a2.5 2.5 0 0 1-5 0" fill="#0a3566"/>
+    <!-- plate -->
+    <circle cx="32" cy="32" r="15" fill="#fff" stroke="#0a3566" stroke-width="3"/>
+    <circle cx="32" cy="32" r="9.5" fill="none" stroke="#27d3c3" stroke-width="2.6"/>
+    <!-- little fish on plate -->
+    <path d="M27 32c2-3 6-3.5 9 0-3 3.5-7 3-9 0zm9 0 3.2-2.6v5.2z" fill="#ff6a48"/>
+  </symbol>
+</svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="brand"><span class="shell"><svg width="28" height="28"><use href="#plate"/></svg></span>La Fondita de Celestún</a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#visita">Tu visita</a>
+      <a href="#menu">Menú</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#horario">Horario y ubicación</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
+    <button class="plate-btn" id="plateBtn" aria-label="Ver mi pedido">
+      <svg><use href="#plate"/></svg><span class="badge" id="badge">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="sun"></div>
+  <div class="cloud" style="top:14%;width:120px;animation-duration:70s"></div>
+  <div class="cloud" style="top:26%;width:90px;animation-duration:95s;animation-delay:-40s"></div>
+  <div class="cloud" style="top:8%;width:140px;animation-duration:120s;animation-delay:-80s"></div>
+  <div class="bird" style="top:20%">〰</div>
+  <div class="bird" style="top:24%;animation-delay:-6s;font-size:16px">〰</div>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="status" id="status"><span class="dot"></span><span id="statusTxt">Consultando horario…</span></span>
+      <h1><span class="kicker" style="font-family:Nunito">Marisquería · Mérida, Yucatán</span>La Fondita de Celestún</h1>
+      <p class="slogan">“La <em>abundancia</em> es nuestra carta de presentación, juzga por tu propia experiencia.”</p>
+      <div class="cta">
+        <a href="#menu" class="btn btn-main">Ver el menú</a>
+        <button class="btn btn-ghost" data-open-order><svg width="24" height="24"><use href="#plate"/></svg> Arma tu pedido</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b><span data-count="4.5" data-dec="1">0</span> ★</b><small>Calificación en Google</small></div>
+        <div class="stat"><b data-count="5198" data-sep="1">0</b><small>opiniones</small></div>
+        <div class="stat"><b>$200–300</b><small>por persona</small></div>
+      </div>
+    </div>
+    <div class="porthole">
+      <img src="{{fachada}}" alt="Fachada de La Fondita de Celestún">
+      <span class="tag">🦐 Shot de caldo de cortesía</span>
+    </div>
+  </div>
+
+  <div class="bubbles" id="bubbles"></div>
+  <div class="waves" aria-hidden="true">
+    <div class="w" style="animation-duration:18s;opacity:.75;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath fill='%235fd8ea' d='M0 95q180 -40 360 0t360 0t360 0t360 0V200H0z'/%3E%3C/svg%3E&quot;);background-size:50% 100%"></div>
+    <div class="w" style="animation-duration:12s;opacity:.7;bottom:-10px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath fill='%230aa6c2' d='M0 125q240 -32 480 0t480 0t480 0V200H0z'/%3E%3C/svg%3E&quot;);background-size:50% 100%"></div>
+    <div class="w" style="animation-duration:8s;bottom:-24px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath fill='%230a3566' d='M0 155q180 -22 360 0t360 0t360 0t360 0V200H0z'/%3E%3C/svg%3E&quot;);background-size:50% 100%"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="track" id="mq">
+  <span>🦐 Te reciben con un shot de caldo de camarón de cortesía</span>
+  <span>💵 Solo aceptan pago en efectivo</span>
+  <span>☀️ Abierto todos los días de 12:00 a 6:00 p.m.</span>
+  <span>🐙 Los comensales destacan el ceviche y el pulpo frito</span>
+  <span>🏳️‍🌈 Amigable con LGBTQ+</span>
+</div></div>
+
+<!-- VISIT -->
+<section class="sec visit" id="visita">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Antes de llegar</div>
+      <h2>Información para tu visita</h2>
+      <p>Lo que conviene saber para disfrutar al máximo de La Fondita.</p>
+    </div>
+    <div class="cards">
+      <div class="vcard reveal" style="color:var(--coral)"><div class="ic" style="background:#ffe6df">🦐</div><h3>Bienvenida de la casa</h3><p>Te reciben con un shot de caldo de camarón de cortesía.</p></div>
+      <div class="vcard reveal" style="color:var(--green)"><div class="ic" style="background:#dff6e8">💵</div><h3>Solo efectivo</h3><p>Solo aceptan pago en efectivo, así que conviene llevar billetes.</p></div>
+      <div class="vcard reveal" style="color:var(--sea)"><div class="ic" style="background:#dcf5fa">⏱️</div><h3>Tiempo promedio</h3><p>Promedio de permanencia: entre 15 min y 1.5 h.</p></div>
+      <div class="vcard reveal" style="color:var(--navy)"><div class="ic" style="background:#e2ebf6">♿</div><h3>Accesible</h3><p>Entrada accesible para silla de ruedas.</p></div>
+      <div class="vcard reveal" style="color:#b04fd1"><div class="ic" style="background:#f4e5fb">🏳️‍🌈</div><h3>Espacio para todos</h3><p>Amigable con LGBTQ+.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Así se vive</div>
+      <h2>Mariscos frescos y porciones generosas</h2>
+      <p>Fotos de La Fondita de Celestún. Toca una para verla en grande.</p>
+    </div>
+    <div class="polas">
+      <figure class="pola big reveal"><img src="{{fachada}}" alt="Entrada de La Fondita de Celestún"><p>La Fondita</p></figure>
+      <figure class="pola reveal"><img src="{{pulpo}}" alt="Pulpo frito"><p>Pulpo frito</p></figure>
+      <figure class="pola reveal"><img src="{{ceviche}}" alt="Ceviche"><p>Ceviche</p></figure>
+      <figure class="pola reveal"><img src="{{sopa}}" alt="Sopa de mariscos"><p>Sopa de Marased</p></figure>
+      <figure class="pola reveal"><img src="{{ceviche3}}" alt="Platillo de mariscos"><p>Mariscos</p></figure>
+      <figure class="pola reveal"><img src="{{pescado}}" alt="Pescado frito con cebolla curtida"><p>Pescado</p></figure>
+      <figure class="pola reveal"><img src="{{platos}}" alt="Platillos de mariscos sobre la mesa"><p>A la mesa</p></figure>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<!-- MENU -->
+<section class="sec menu" id="menu">
+  <div class="fish" style="top:8%;animation-duration:26s">🐟</div>
+  <div class="fish" style="top:38%;animation-duration:34s;animation-delay:-12s;font-size:26px">🐠</div>
+  <div class="fish" style="top:70%;animation-duration:40s;animation-delay:-25s">🐡</div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Del mar a tu mesa</div>
+      <h2>Nuestro menú</h2>
+      <p>Busca tu platillo, elige una categoría y toca <b>+</b> para agregarlo a tu plato <svg width="22" height="22" style="vertical-align:-5px"><use href="#plate"/></svg></p>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <label class="search"><span>🔎</span><span class="sr">Buscar platillo</span>
+        <input id="q" type="search" placeholder="Busca: pulpo, camarón, ceviche, filete…" autocomplete="off">
+        <button class="clr" id="clr" aria-label="Borrar búsqueda">✕</button>
+      </label>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="menuList"></div>
+    <div class="empty" id="empty">🐚 No encontramos ese platillo. Prueba con otra palabra.</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec reviews" id="opiniones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Opiniones</div>
+      <h2>Lo que dicen los comensales</h2>
+    </div>
+    <div class="rv-top">
+      <div class="score reveal">
+        <b data-count="4.5" data-dec="1">0</b>
+        <div class="stars">★★★★<span style="opacity:.5">★</span></div>
+        <p style="margin-top:6px;font-weight:700"><span data-count="5198" data-sep="1">0</span> opiniones en Google</p>
+      </div>
+      <div class="summary reveal">
+        <h3>En resumen…</h3>
+        <p>Los comensales dicen que les gusta el delicioso y fresco marisco de este restaurante, y muchos destacan el <b>ceviche</b> y el <b>pulpo frito</b>. Mencionan también el tamaño generoso de las porciones y los precios razonables. Aprecian el servicio rápido y el ambiente familiar.</p>
+        <small>Resumen de opiniones publicado en Google Maps.</small>
+      </div>
+    </div>
+    <div class="carousel reveal">
+      <div class="track-rv" id="rvTrack"></div>
+      <div class="car-btns"><button id="rvPrev" aria-label="Anterior">←</button><button id="rvNext" aria-label="Siguiente">→</button></div>
+    </div>
+    <div class="owner reveal"><span style="font-size:28px">💬</span><span>Respuesta de La Fondita de Celestún (propietario): “Gracias por su preferencia, les esperamos pronto.”</span></div>
+  </div>
+</section>
+
+<!-- HOURS + LOCATION -->
+<section class="sec hours" id="horario">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Te esperamos</div>
+      <h2>Horario y ubicación</h2>
+    </div>
+    <div class="hl-grid">
+      <div class="panel reveal">
+        <h3>🕛 Horario</h3>
+        <div class="clock" id="clock">—</div>
+        <ul class="days" id="days"></ul>
+        <div class="meter"><i id="meter" style="width:0"></i></div>
+        <div class="meter-l"><span>12:00 p.m.</span><span id="meterTxt"></span><span>6:00 p.m.</span></div>
+      </div>
+      <div class="panel reveal">
+        <h3>📍 Ubicación</h3>
+        <div class="addr">
+          <div><span class="i">📍</span><span>Calle 43-B 391, El Porvenir, 97226<br>Mérida, Yuc., México<br><small style="color:var(--muted)">Plus code: X8XM+VQ Mérida, Yucatán</small></span></div>
+          <div><span class="i">📞</span><a href="tel:+529993715501" style="text-decoration:none">+52 999 371 5501</a></div>
+          <div><span class="i">👍</span><span>Facebook</span></div>
+        </div>
+        <div class="map"><iframe loading="lazy" title="Mapa de La Fondita de Celestún" src="https://maps.google.com/maps?q=La%20Fondita%20de%20Celest%C3%BAn%2C%20Calle%2043-B%20391%2C%20El%20Porvenir%2C%2097226%20M%C3%A9rida%2C%20Yuc.&z=16&output=embed"></iframe></div>
+        <div class="btnrow">
+          <a class="btn btn-main" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=La%20Fondita%20de%20Celest%C3%BAn%2C%20Calle%2043-B%20391%2C%20El%20Porvenir%2C%2097226%20M%C3%A9rida%2C%20Yuc.">🧭 Cómo llegar</a>
+          <a class="btn btn-coral" href="tel:+529993715501">📞 Llamar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <svg class="foot-wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path fill="#f7e7bf" d="M0 30c240-30 480-30 720 0s480 30 720 0V0H0z"/></svg>
+  <div class="wrap">
+    <p class="big">La <em>abundancia</em> es nuestra carta de presentación, juzga por tu propia experiencia.</p>
+    <div class="fgrid">
+      <div><b style="color:#fff">La Fondita de Celestún</b><br>Marisquería · Calle 43-B 391, El Porvenir, Mérida, Yuc.</div>
+      <div>Todos los días · 12:00 – 6:00 p.m.<br>Solo efectivo 💵</div>
+      <div><a href="tel:+529993715501">📞 +52 999 371 5501</a><br><a href="#inicio">↑ Volver arriba</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ORDER DRAWER -->
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Mi pedido">
+  <div class="dr-head">
+    <button class="x" id="closeDr" aria-label="Cerrar">✕</button>
+    <h3><svg width="40" height="40" style="background:#fff;border-radius:50%;padding:3px"><use href="#plate"/></svg> Mi plato</h3>
+    <p>Arma tu pedido y envíalo al restaurante.</p>
+    <svg class="wv" viewBox="0 0 440 30" preserveAspectRatio="none"><path fill="#fff" d="M0 15c55-15 110-15 165 0s110 15 165 0 75-12 110-6V30H0z"/></svg>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-foot">
+    <div class="total"><span>Total estimado</span><b id="total">$0</b></div>
+    <div class="pend" id="pend"></div>
+    <div class="cash">💵 Recuerda: solo aceptan pago en efectivo.</div>
+    <button class="btn send" id="sendWa" disabled>Enviar pedido por WhatsApp</button>
+    <div class="mini-row">
+      <button class="btn" id="copyOrder">📋 Copiar pedido</button>
+      <a class="btn" href="tel:+529993715501">📞 Llamar</a>
+    </div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== MENÚ (tomado de Google Maps del restaurante) ===================== */
+const AJO30={label:'Al ajo',price:30}, AJO20={label:'Al ajo',price:20}, AJO25={label:'Al ajo',price:25}, GRAT={label:'Gratinado',price:20};
+const MENU=[
+ {cat:'Especialidades del Chef',ico:'👨‍🍳',items:[
+  ['Camarones a la Crema de Coco','Acompañado con granos de elotes y arroz',265],
+  ['Camarones Zarandeados','Camarones con cáscara bañados en salsa valentina',235],
+  ['Brochetas Mar y Tierra','Camarón, jamón y arrachera',235],
+  ['Camarones al Tamarindo','Camarones con cáscara bañados en salsa de tamarindo',225],
+  ['Tacos a la Fondita','Tacos de camarón con pimientos y queso derretido',225],
+  ['Camarones Champiloli','Preparado con champiñones y cebolla',220],
+  ['Brochetas de Camarón','Acompañado de salsa chipotle y salsa habanera de la casa',215],
+  ['Tacos al Gobernador','Acompañado de salsa chipotle y salsa habanera de la casa',205],
+  ['Omelette de Camarón','Torta de huevo con camarón',160],
+  ['Molcajete Mar y Tierra','Tentáculos de pulpo, camarones grandes, carne de arrachera y jamón, acompañado de una salsa casera',315],
+  ['Camarones Waka-Waka','Camarones grandes enrollados en tocino, acompañado de jamón y guacamole',295],
+  ['Camarones al Coco','Camarones grandes empanizados con coco rayado, acompañado con salsa de mango',285],
+  ['Camarones By Yoni','Camarones grandes capeados acompañado con salsa de la casa',265],
+  ['Especial de La Fondita','Incluye haranchac, manitas de cangrejo, ceviche mixto, pulpo frito, camarón al mojo de ajo, arroz y ensalada',685],
+  ['Aguachile Mixta','',null]
+ ]},
+ {cat:'Tinkixic sobre encargo',ico:'🐟',note:'Sobre encargo',items:[
+  ['Tinkixic Del Chef','A partir de 3 kg',null],
+  ['Tinkixic Con Mariscos','A partir de 3 kg',null]
+ ]},
+ {cat:'Paella',ico:'🥘',items:[
+  ['Molcajete Perrón','',null]
+ ]},
+ {cat:'Sopas y Caldos',ico:'🍲',items:[
+  ['Sopa de Marisco con Queso','Caldo de pescado con camarón, caracol, jaiba y pulpo',210],
+  ['Sopa de Marisco','Caldo de pescado con camarón, caracol, jaiba y pulpo',200],
+  ['Sopa de Solo Camarón','Receta de la casa',200],
+  ['Caldo Vip','Caldo de pescado con camarones grandes con cáscara, jaiba con cáscara y carne de pescado',215],
+  ['Caldo Tlalpeño','Caldo de pescado con verduras, arroz, queso y chipotle',165],
+  ['Caldo de Pescado','Con dos piezas de pescado',135],
+  ['Caldo Sencillo','No incluye carne',105]
+ ]},
+ {cat:'Chilpacholes',ico:'🦀',items:[
+  ['Chilpachole de Camarón o Jaiba','Estofado de camarones grandes o jaiba con cáscara',200],
+  ['Chilpachole de Camarón y Jaiba','Estofado de camarones grandes y jaiba con cáscara',210],
+  ['Chilpanissin (Camarón o Jaiba)','Chilpachole de camarón sin cáscara o de pulpa de jaiba',200],
+  ['Chilpanissin de Camarón y Jaiba','Chilpachole de camarón sin cáscara y de pulpa de jaiba',210],
+  ['Chilpanissin de Pulpo','',220]
+ ]},
+ {cat:'Pescados',ico:'🎣',items:[
+  ['Postas por Kilo','Al ajo + $30 extra',275,AJO30],
+  ['Pescado Frito por Kilo','Al ajo + $30 extra',275,AJO30],
+  ['Postas por Orden','Al ajo + $20 extra',205,AJO20],
+  ['Pescado Frito por Orden','Al ajo + $20 extra',200,AJO20],
+  ['Pescado Frito por Orden Grande','Al ajo + $25 extra',230,AJO25],
+  ['Pescado Asado','',245],
+  ['Pescado Empapelado','',235]
+ ]},
+ {cat:'Entradas',ico:'🥑',items:[
+  ['Guacamole','',110],
+  ['Queso Fundido','',140],
+  ['Papas a la Francesa','',110],
+  ['Orden de Frijol','',75],
+  ['Plátanos Fritos','Lechera o media crema',90]
+ ]},
+ {cat:'Ceviches',ico:'🍋',items:[
+  ['Mariscos con Pulpo','Puede ser solo pulpo',275],
+  ['Haranchac con Pulpo','Ceviche al mojo de ajo',280],
+  ['Haranchac','Ceviche al mojo de ajo de camarón y caracol',230,null,'Recomendado en opiniones'],
+  ['Haranchac de un Marisco','Ceviche al mojo de ajo de camarón o caracol',270],
+  ['Ceviche Mixto','Camarón, caracol y pescado',230],
+  ['Ceviche de Dos Mariscos','A elegir sin pulpo y sin jaiba',230],
+  ['Ceviche de un Marisco','A elegir sin pulpo y sin jaiba',230],
+  ['Ensalada de Camarón','Corte de verdura estilo juliana',275],
+  ['Ensalada Mixta','Camarón, caracol, pescado y jaiba',235],
+  ['Ensalada de Pulpo','Corte de verdura estilo juliana',285]
+ ]},
+ {cat:'Cócteles',ico:'🍤',items:[
+  ['Vuelve a la Vida','Camarón, caracol, jaiba, ostión y pulpo',215],
+  ['Cóctel de Pulpo','',215],
+  ['Cóctel de Camarón','',150],
+  ['Cóctel de Caracol','',150],
+  ['Cóctel de Ostión','',150],
+  ['Cóctel de Jaiba','',235]
+ ]},
+ {cat:'Pastas',ico:'🍝',items:[
+  ['Espagueti Marinero','Pasta blanca acompañada de camarón, caracol, pulpo y queso parmesano',255],
+  ['Espagueti con Camarón','Pasta roja acompañada de camarones grandes y queso parmesano',215],
+  ['Espagueti con Pechuga de Pollo','Pasta roja con tiras de pollo empanizadas o a la plancha',195],
+  ['Espagueti sin Camarón','Pasta roja acompañada de queso parmesano',175]
+ ]},
+ {cat:'Kids Menu',ico:'🧒',items:[
+  ['Arrachera','Acompañada de cebolla caramelizada y guacamole',225],
+  ['Pechuga de Pollo','A la plancha o empanizada',155],
+  ['Hamburguesa de Res','Acompañada con papas a la francesa',145],
+  ['Hamburguesa de Pollo','Acompañada con papas a la francesa',null]
+ ]},
+ {cat:'Por Temporada',ico:'🦞',note:'Disponibilidad según temporada',items:[
+  ['Hueva de Pescado','',335],
+  ['Callo de Hacha','Con limón, sal y chile chiltepín',725],
+  ['Carpacho de Robalo','',335],
+  ['Manitas de Cangrejo Especiales','Preparadas al ajo o a la mantequilla',325],
+  ['Manitas de Cangrejo Naturales','Preparadas con limón y sal',315],
+  ['Lisa Asada','',null],
+  ['Langosta a la Fondita','Preparada a la mantequilla y queso gratinado',null],
+  ['Langosta a la Diabla','Preparada con tomate, cebolla y chile chipotle',null],
+  ['Langosta al Ajo o a la Mantequilla','',null],
+  ['Ostión en Concha','',250],
+  ['Pescado Sarandeado','',null]
+ ]},
+ {cat:'Platos Fuertes de Filete',ico:'🍽️',items:[
+  ['Filete Relleno de un Marisco','A elegir, sin pulpo y sin jaiba. Gratinado + $20 extra',245,GRAT],
+  ['Filete Relleno de Mariscos','Camarón, caracol, pulpo y jaiba. Gratinado + $20 extra',225,GRAT],
+  ['Tibón Marino','Corte especial de pescado, a la plancha, al ajo o a la mantequilla',205],
+  ['Pan de Cazón','Tortilla con carne de cazón, acompañado de frijol, salsa de tomate y chile habanero',185],
+  ['Orden de Cazón','Sofrito de carne de cazón deshebrado',185],
+  ['Filete a la Plancha','Incluye guarnición',185],
+  ['Filete a la Mantequilla','Incluye guarnición',185],
+  ['Filete al Mojo de Ajo','Sofrito con cebolla y ajo',185],
+  ['Filete Empanizado','Incluye guarnición',185],
+  ['Filete a la Diabla','Sofrito en chipotle y verduras en juliana, acompañado en arroz',185],
+  ['Filete al Huajillo','Preparados con almendras, ajo y acompañado de arroz',185],
+  ['Filete Relleno de Mariscos a la Plancha','Camarón, caracol, pulpo y jaiba',225]
+ ]},
+ {cat:'Complementos Extras',ico:'🧄',items:[
+  ['Orden de Ensalada','',40],['Nipec','',35],['Orden de Ajo','Receta de la casa',40],['Orden de Arroz','',40],
+  ['Jugo de Ostión Especial','Preparado con un toque del chef',40],['Jugo de Ostión','Solo jugo',25],
+  ['Cebolla Curtida','',18],['Tortilla de Harina','',40],['Extra de Tamarindo','',40],
+  ['Extra de Salsa Hanna','',40],['Extra de Salsa Diabla','',40],['Orden de Aguacate','',68]
+ ]},
+ {cat:'Postres',ico:'🍮',items:[
+  ['Flan','',50],['Crema de Coco','',50],['Crema Española','',50],['Paleta de Agua y Crema','',35],['Paleta de Alcohol','',40]
+ ]}
+];
+MENU.forEach((c,ci)=>{c.id='cat'+ci;c.items=c.items.map((a,ii)=>({id:ci+'-'+ii,name:a[0],desc:a[1],price:a[2],opt:a[3]||null,tag:a[4]||null}))});
+const ALL=MENU.flatMap(c=>c.items.map(i=>({...i,cat:c.cat})));
+const byId=Object.fromEntries(ALL.map(i=>[i.id,i]));
+
+/* ===================== OPINIONES (textos publicados en Google Maps) ===================== */
+const REVIEWS=[
+ {n:'Carlos F. Cuevas',s:5,meta:'Hace un mes · $500–600',t:'Recomiendo ampliamente el ceviche Haranchac. Si quieres probar algo delicioso y diferente. Pide tus tortillas y hazte tus tacos con mayonesa. Recomendación. Buen servicio de Christopher.',c:'#0aa6c2'},
+ {n:'Leydi Lopez',s:5,meta:'Una semana atrás',t:'Muy rico y buen ambiente. Hemos asistido varias veces y nos gusta mucho el menú que tienen.',sc:'Comida: 5 · Servicio: 5 · Ambiente: 5',c:'#7a5cd6'},
+ {n:'Omar Alejandro Medina Ehuan',s:5,meta:'Hace 3 meses',t:'Excelente lugar, precios justos, servicio muy bueno. Ampliamente recomendable.',sc:'Comida: 5 · Servicio: 5 · Ambiente: 5',c:'#ff6a48'},
+ {n:'Antonieta Mendoza',s:5,meta:'Hace un año',t:'En un excelente lugar, precios muy adecuados. La comida es deliciosa, el servicio es bueno. NOTA solo pago en efectivo.',c:'#d6336c'},
+ {n:'Bettsy Mayagoitia',s:4,meta:'Hace un año · $200–300',t:'El lugar sencillo pero ameno, tiene buen ambiente, espacioso, platos abundantes, buen servicio, rápido y precios accesibles, baños limpios.',c:'#18a058'},
+ {n:'mirelle segovia',s:5,meta:'Hace 6 meses',t:'…y deliciosas botanitas, el ceviche de camarón de lo mejor.',sc:'Comida: 5 · Servicio: 5 · Ambiente: 4',c:'#0a3566'},
+ {n:'Opinión destacada',s:5,meta:'Google Maps',t:'Muy buen servicio, higiene y buen sabor en los mariscos, les recomiendo el pulpo frito.',c:'#f0a500'}
+];
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>'$'+n.toLocaleString('es-MX');
+const esc=s=>s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2300)}
+
+/* ===================== NAV ===================== */
+const nav=$('#nav');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>40);
+  const tb=$('#toolbar');const r=tb.getBoundingClientRect();tb.classList.toggle('stuck',r.top<=73 && $('#menu').getBoundingClientRect().bottom>200)},{passive:true});
+$('#burger').onclick=()=>$('#navlinks').classList.toggle('on');
+$$('#navlinks a').forEach(a=>a.onclick=()=>$('#navlinks').classList.remove('on'));
+
+/* ===================== HERO bubbles ===================== */
+(function(){const b=$('#bubbles');for(let i=0;i<18;i++){const s=document.createElement('span');const z=6+Math.random()*16;
+ Object.assign(s.style,{left:Math.random()*100+'%',width:z+'px',height:z+'px',animationDuration:(5+Math.random()*7)+'s',animationDelay:(-Math.random()*10)+'s'});b.appendChild(s)}
+ const mq=$('#mq');mq.innerHTML+=mq.innerHTML;})();
+
+/* ===================== HORARIO EN VIVO (hora de Mérida) ===================== */
+const DAYS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function meridaNow(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Merida',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+ const g=k=>p.find(x=>x.type===k).value;const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));return{wd,h:(+g('hour'))%24,m:+g('minute')}}
+function renderDays(){const {wd}=meridaNow();const order=[1,2,3,4,5,6,0];
+ $('#days').innerHTML=order.map(d=>`<li class="${d===wd?'today':''}"><span>${DAYS[d][0].toUpperCase()+DAYS[d].slice(1)}</span><span>12:00 p.m. – 6:00 p.m.</span></li>`).join('')}
+function tick(){const {h,m}=meridaNow();const mins=h*60+m, open=720, close=1080;const st=$('#status'),tx=$('#statusTxt');
+ const hh=((h%12)||12)+':'+String(m).padStart(2,'0')+(h<12?' a.m.':' p.m.');
+ $('#clock').textContent='Hora actual en Mérida: '+hh;
+ let pct=0,txt;
+ if(mins>=open&&mins<close){const left=close-mins;st.className='status open';tx.textContent=`Abierto ahora · cierra a las 6:00 p.m.`;pct=(mins-open)/(close-open)*100;txt=left<60?`¡Quedan ${left} min!`:`Quedan ${Math.floor(left/60)} h ${left%60} min`}
+ else{st.className='status closed';tx.textContent=mins<open?'Cerrado · abre hoy a las 12:00 p.m.':'Cerrado · abre mañana a las 12:00 p.m.';pct=mins>=close?100:0;txt=mins<open?'Aún no abrimos':'Ya cerramos por hoy'}
+ $('#meter').style.width=pct+'%';$('#meterTxt').textContent=txt}
+renderDays();tick();setInterval(tick,30000);
+
+/* ===================== MENU RENDER ===================== */
+let activeCat='all';
+$('#chips').innerHTML=`<button class="chip on" data-c="all">Todo</button>`+MENU.map(c=>`<button class="chip" data-c="${c.id}">${c.ico} ${c.cat}</button>`).join('');
+function itemHTML(i){return `<article class="item${i.tag?' has-tag':''}" data-id="${i.id}">
+  ${i.tag?`<span class="tagx">${i.tag}</span>`:''}
+  <h4>${esc(i.name)}</h4>${i.desc?`<p class="desc">${esc(i.desc)}</p>`:'<p class="desc"></p>'}
+  ${i.opt?`<label class="opt"><input type="checkbox" data-opt> ${i.opt.label} (+${money(i.opt.price)})</label>`:''}
+  <div class="row">${i.price!=null?`<span class="price">${money(i.price)}</span>`:`<span class="price ask">Precio a consultar</span>`}
+  <button class="add" data-add="${i.id}" aria-label="Agregar ${esc(i.name)}">+</button></div></article>`}
+function renderMenu(){const q=norm($('#q').value.trim());let n=0;
+ $('#menuList').innerHTML=MENU.map(c=>{if(activeCat!=='all'&&activeCat!==c.id)return'';
+  const its=c.items.filter(i=>!q||norm(i.name+' '+i.desc+' '+c.cat).includes(q));n+=its.length;if(!its.length)return'';
+  return `<div class="cat" id="${c.id}"><div class="cat-title"><span class="ico">${c.ico}</span><h3>${c.cat}</h3>${c.note?`<span class="note">${c.note}</span>`:''}</div><div class="items">${its.map(itemHTML).join('')}</div></div>`}).join('');
+ $('#empty').style.display=n?'none':'block';$('#clr').style.visibility=q?'visible':'hidden'}
+renderMenu();
+$('#q').addEventListener('input',renderMenu);
+$('#clr').onclick=()=>{$('#q').value='';renderMenu();$('#q').focus()};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;activeCat=b.dataset.c;
+ $$('.chip').forEach(x=>x.classList.toggle('on',x===b));b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});renderMenu();
+ const top=$('#menu').offsetTop+260; if(scrollY>top) scrollTo({top:$('#menuList').getBoundingClientRect().top+scrollY-230,behavior:'smooth'})});
+
+/* ===================== PEDIDO (plato) ===================== */
+let order=JSON.parse(localStorage.getItem('fondita_order')||'[]');
+const save=()=>localStorage.setItem('fondita_order',JSON.stringify(order));
+const keyOf=(id,o)=>id+(o?'|o':'');
+function unit(l){const i=byId[l.id];if(i.price==null)return null;return i.price+(l.o&&i.opt?i.opt.price:0)}
+function addItem(id,withOpt,srcEl){const k=keyOf(id,withOpt);const f=order.find(l=>l.k===k);f?f.q++:order.push({k,id,o:withOpt,q:1});save();renderOrder();fly(srcEl);
+ toast('🍽️ '+byId[id].name+(withOpt?' ('+byId[id].opt.label.toLowerCase()+')':'')+' agregado')}
+function fly(el){if(!el)return;const a=el.getBoundingClientRect(),b=$('#plateBtn').getBoundingClientRect();const d=document.createElement('div');d.className='flyer';d.textContent='🦐';
+ d.style.left=a.left+a.width/2-15+'px';d.style.top=a.top+a.height/2-15+'px';document.body.appendChild(d);
+ requestAnimationFrame(()=>{d.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.5)`;d.style.opacity='.3'});
+ setTimeout(()=>{d.remove();const p=$('#plateBtn');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')},760)}
+$('#menuList').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const card=b.closest('.item');const o=card.querySelector('[data-opt]');
+ addItem(b.dataset.add,!!(o&&o.checked),b);b.classList.add('done');b.textContent='✓';setTimeout(()=>{b.classList.remove('done');b.textContent='+'},900)});
+
+function renderOrder(){const count=order.reduce((s,l)=>s+l.q,0);const bd=$('#badge');bd.textContent=count;bd.classList.toggle('on',count>0);
+ const body=$('#drBody');
+ if(!order.length){body.innerHTML=`<div class="dr-empty"><svg class="big-plate" viewBox="0 0 64 64"><use href="#plate"/></svg><h4 class="display" style="font-size:1.4rem;color:var(--navy)">Tu plato está vacío</h4><p>Explora el menú y toca <b>+</b> en tus platillos favoritos.</p><a href="#menu" class="btn btn-main" style="margin-top:16px" onclick="closeDr()">Ver el menú</a></div>`}
+ else{body.innerHTML=order.map(l=>{const i=byId[l.id],u=unit(l);return `<div class="line"><div><h5>${esc(i.name)}</h5><small>${i.cat}${l.o?' · '+i.opt.label:''}</small></div>
+  <div class="lp">${u!=null?money(u*l.q):'Por confirmar'}</div>
+  <div class="qty"><button data-dec="${l.k}" aria-label="Quitar uno">−</button><b>${l.q}</b><button data-inc="${l.k}" aria-label="Agregar uno">+</button></div>
+  <button class="rm" data-rm="${l.k}">Quitar</button></div>`}).join('')+
+  `<div class="fields"><div><label for="oName">Tu nombre</label><input id="oName" placeholder="¿A nombre de quién?" value="${esc(localStorage.getItem('fondita_name')||'')}"></div>
+   <div><label for="oNote">Notas para tu pedido</label><textarea id="oNote" rows="2" placeholder="Ej. sin cebolla, salsa aparte…">${esc(localStorage.getItem('fondita_note')||'')}</textarea></div></div>`}
+ const tot=order.reduce((s,l)=>{const u=unit(l);return s+(u!=null?u*l.q:0)},0);$('#total').textContent=money(tot);
+ const pend=order.filter(l=>unit(l)==null).length;$('#pend').textContent=pend?`* ${pend} platillo(s) con precio por confirmar con el restaurante.`:'';
+ $('#sendWa').disabled=!order.length}
+$('#drBody').addEventListener('click',e=>{const t=e.target;let k;
+ if(k=t.dataset.inc){order.find(l=>l.k===k).q++}
+ else if(k=t.dataset.dec){const l=order.find(l=>l.k===k);l.q--;if(l.q<1)order=order.filter(x=>x!==l)}
+ else if(k=t.dataset.rm){order=order.filter(l=>l.k!==k)} else return;save();renderOrder()});
+$('#drBody').addEventListener('input',e=>{if(e.target.id==='oName')localStorage.setItem('fondita_name',e.target.value);if(e.target.id==='oNote')localStorage.setItem('fondita_note',e.target.value)});
+function orderText(){const name=(localStorage.getItem('fondita_name')||'').trim(),note=(localStorage.getItem('fondita_note')||'').trim();
+ const lines=order.map(l=>{const i=byId[l.id],u=unit(l);return `• ${l.q} x ${i.name}${l.o?' ('+i.opt.label+')':''} — ${u!=null?money(u*l.q):'precio por confirmar'}`});
+ const tot=order.reduce((s,l)=>{const u=unit(l);return s+(u!=null?u*l.q:0)},0);
+ return `¡Hola, La Fondita de Celestún! 🦐 Quiero hacer un pedido:\n\n${lines.join('\n')}\n\nTotal estimado: ${money(tot)}${order.some(l=>unit(l)==null)?' (+ platillos por confirmar)':''}${name?'\nA nombre de: '+name:''}${note?'\nNotas: '+note:''}\n\nPago en efectivo. ¡Gracias!`}
+$('#sendWa').onclick=()=>{window.open('https://wa.me/529993715501?text='+encodeURIComponent(orderText()),'_blank')};
+$('#copyOrder').onclick=()=>{if(!order.length)return toast('Tu plato está vacío');navigator.clipboard?.writeText(orderText()).then(()=>toast('📋 Pedido copiado'),()=>toast('No se pudo copiar'))};
+const dr=$('#drawer'),veil=$('#veil');
+function openDr(){renderOrder();dr.classList.add('on');veil.classList.add('on')}
+function closeDr(){dr.classList.remove('on');veil.classList.remove('on')}
+$('#plateBtn').onclick=openDr;$$('[data-open-order]').forEach(b=>b.onclick=openDr);$('#closeDr').onclick=closeDr;veil.onclick=closeDr;
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDr();$('#lightbox').classList.remove('on')}});
+renderOrder();
+
+/* ===================== OPINIONES carrusel ===================== */
+$('#rvTrack').innerHTML=REVIEWS.map(r=>`<article class="rv"><div class="who"><span class="av" style="background:${r.c}">${r.n[0].toUpperCase()}</span><div><b>${esc(r.n)}</b><small>${r.meta}</small></div></div>
+ <div class="st">${'★'.repeat(r.s)}<span style="opacity:.25">${'★'.repeat(5-r.s)}</span></div><p>${esc(r.t)}</p>${r.sc?`<div class="sc">${r.sc}</div>`:''}</article>`).join('');
+const rt=$('#rvTrack');const step=()=>rt.querySelector('.rv').offsetWidth+18;
+$('#rvNext').onclick=()=>rt.scrollBy({left:step(),behavior:'smooth'});$('#rvPrev').onclick=()=>rt.scrollBy({left:-step(),behavior:'smooth'});
+let auto=setInterval(()=>{if(rt.scrollLeft+rt.clientWidth>=rt.scrollWidth-10)rt.scrollTo({left:0,behavior:'smooth'});else rt.scrollBy({left:step(),behavior:'smooth'})},5000);
+rt.addEventListener('pointerenter',()=>clearInterval(auto));
+
+/* ===================== LIGHTBOX ===================== */
+$$('.pola').forEach(p=>p.onclick=()=>{const lb=$('#lightbox');lb.querySelector('img').src=p.querySelector('img').src;lb.classList.add('on')});
+$('#lightbox').onclick=()=>$('#lightbox').classList.remove('on');
+
+/* ===================== REVEAL + CONTADORES ===================== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%5)*70+'ms';io.observe(el)});
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,dec=+(el.dataset.dec||0);let t0;
+ const f=t=>{t0??=t;const p=Math.min((t-t0)/1400,1),v=end*(1-Math.pow(1-p,3));el.textContent=dec?v.toFixed(dec):(el.dataset.sep?Math.round(v).toLocaleString('es-MX'):Math.round(v));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);co.unobserve(el)}));
+$$('[data-count]').forEach(el=>co.observe(el));
+</script>
+</body>
+</html>
