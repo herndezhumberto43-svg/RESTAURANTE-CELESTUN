@@ -6,6 +6,7 @@
 <title>La Fondita de Celestún · Marisquería en Mérida, Yucatán</title>
 <meta name="description" content="La Fondita de Celestún, marisquería en Mérida, Yucatán. Abierto todos los días de 12:00 a 6:00 p.m. Calle 43-B 391, El Porvenir. Arma tu pedido en línea.">
 <meta name="theme-color" content="#0a2f55">
+<meta name="robots" content="noindex, nofollow"><!-- QUITAR esta línea cuando el restaurante apruebe la página -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -301,7 +302,7 @@ a{color:inherit}
 .btnrow .btn{padding:12px 18px;font-size:.92rem}
 
 /* ---------- FOOTER ---------- */
-footer{position:relative;color:#cfe3ee;padding:120px 0 34px;overflow:hidden;background:var(--deep)}
+footer{position:relative;color:#cfe3ee;padding:120px 0 110px;overflow:hidden;background:var(--deep)}
 footer .bg{position:absolute;inset:0;opacity:.28}
 footer::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--deep),rgba(6,29,54,.82) 40%,var(--deep))}
 footer .wrap{position:relative;z-index:2}
@@ -310,6 +311,54 @@ footer .big i{color:var(--gold)}
 .fcols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:44px;padding-top:26px;border-top:1px solid rgba(255,255,255,.15);font-size:.93rem}
 .fcols a{color:#fff;text-decoration:none;font-weight:700}
 .fcols .credit{flex-basis:100%;font-size:.75rem;opacity:.6}
+
+.flegal{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:.82rem}
+.flegal nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.flegal a,.flegal button{color:#cfe3ee;text-decoration:underline;text-underline-offset:3px;font-size:.82rem}
+.flegal a:hover,.flegal button:hover{color:#fff}
+.flegal .safe{display:flex;align-items:center;gap:8px;flex-basis:100%;opacity:.75}
+.flegal .safe .ico{width:18px;height:18px;color:var(--gold)}
+/* ---------- MAPA CON CONSENTIMIENTO ---------- */
+.map-ph{height:100%;display:grid;place-items:center;text-align:center;padding:22px;background:linear-gradient(135deg,#dfeff3,#f4ead7);color:#2c4560;font-size:.9rem}
+.map-ph .ico{display:block;width:34px;height:34px;color:var(--sea);margin:0 auto 8px}
+.map-ph .btn{margin-top:12px;padding:10px 18px;font-size:.88rem}
+/* ---------- NOTAS DE PRIVACIDAD ---------- */
+.privnote{display:flex;gap:8px;align-items:flex-start;font-size:.78rem;color:var(--muted);line-height:1.45}
+.privnote .ico{width:16px;height:16px;color:var(--green);margin-top:2px}
+.privnote a{color:var(--sea);font-weight:700}
+/* ---------- DOCUMENTOS LEGALES ---------- */
+.legal{position:fixed;inset:0;z-index:120;background:rgba(6,29,54,.6);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;animation:lfade .25s}
+.legal[hidden]{display:none}
+@keyframes lfade{from{opacity:0}}
+.legal-box{background:#fff;width:min(860px,100%);max-height:calc(100vh - 36px);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.legal-head{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 18px;border-bottom:1px solid var(--line);background:var(--foam)}
+.legal-tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.legal-tabs button{white-space:nowrap;padding:9px 15px;border-radius:999px;font-weight:700;font-size:.86rem;color:var(--navy)}
+.legal-tabs button.on{background:var(--navy);color:#fff}
+.legal-x{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:1rem;flex:none}
+.legal-body{overflow-y:auto;padding:30px clamp(20px,5vw,52px) 40px}
+.doc{display:none;max-width:700px;margin:auto;font-size:.95rem;color:#2c4560}
+.doc.on{display:block}
+.doc .eyebrow{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--sea)}
+.doc h2{font-size:clamp(1.9rem,4vw,2.6rem);color:var(--navy);margin:6px 0 4px}
+.doc .upd{font-size:.82rem;color:var(--muted);margin-bottom:18px}
+.doc .tldr{background:var(--sand);border-left:4px solid var(--gold);border-radius:12px;padding:16px 18px;margin-bottom:10px;line-height:1.55}
+.doc h3{font-family:'Manrope',sans-serif;font-weight:800;font-size:1.02rem;color:var(--navy);margin:26px 0 8px}
+.doc p{margin-bottom:10px}
+.doc ul{margin:0 0 10px 20px;display:grid;gap:6px}
+.doc a{color:var(--sea);font-weight:700}
+.ltable{width:100%;border-collapse:collapse;margin:14px 0;font-size:.88rem}
+.ltable th,.ltable td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.ltable th{background:var(--foam);color:var(--navy)}
+.doc .btnrow .btn{font-size:.88rem}
+/* ---------- AVISO DE COOKIES ---------- */
+.consent{position:fixed;z-index:110;left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,calc(100vw - 24px));background:#fff;border-radius:18px;padding:16px 18px;display:flex;gap:16px;align-items:center;box-shadow:0 24px 60px -20px rgba(6,29,54,.6);border:1px solid var(--line);font-size:.86rem;color:#2c4560;animation:cup .4s}
+.consent[hidden]{display:none}
+@keyframes cup{from{opacity:0;transform:translate(-50%,20px)}}
+.consent a{color:var(--sea);font-weight:700}
+.consent-btns{display:flex;gap:8px;flex:none}
+.consent-btns .btn{padding:10px 16px;font-size:.85rem}
+@media (max-width:640px){.consent{flex-direction:column;align-items:stretch;bottom:10px}.consent-btns .btn{flex:1;justify-content:center}}
 
 /* ---------- FLOATING WHATSAPP ---------- */
 .wa-fab{position:fixed;left:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -430,6 +479,8 @@ footer .big i{color:var(--gold)}
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
   <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 </svg>
 
@@ -594,6 +645,7 @@ footer .big i{color:var(--gold)}
           <div class="full"><label for="tkPhone">Teléfono</label><input id="tkPhone" type="tel" placeholder="10 dígitos" required></div>
           <div class="full"><label for="tkNote">Comentarios (opcional)</label><textarea id="tkNote" rows="2" placeholder="Ej. número de personas, indicaciones…"></textarea></div>
           <p class="formmsg full" id="tkMsg"></p>
+          <p class="privnote full"><svg class="ico"><use href="#i-shield"/></svg><span>Este formulario <b>no envía tus datos</b>: solo prepara un resumen para que lo dictes por teléfono y lo guarda en tu dispositivo. El encargo queda confirmado cuando el restaurante lo acepta. Consulta nuestro <a href="#aviso-de-privacidad">Aviso de privacidad</a> y <a href="#terminos-y-condiciones">Términos</a>.</span></p>
           <button class="btn btn-navy full" style="justify-content:center" type="submit">Preparar mi encargo</button>
           <div class="tk-sum full" id="tkSum" hidden><b>Tu encargo, listo para dictar por teléfono:</b><pre id="tkSumTxt"></pre>
             <div class="btnrow" style="margin-top:12px"><a class="btn btn-coral" href="tel:+529993715501"><svg class="ico"><use href="#i-phone"/></svg> Llamar: 999 371 5501</a><button type="button" class="btn btn-line" id="tkCopy"><svg class="ico"><use href="#i-copy"/></svg> Copiar</button></div></div>
@@ -653,7 +705,7 @@ footer .big i{color:var(--gold)}
           <div><span class="i"><svg class="ico"><use href="#i-phone"/></svg></span><a href="tel:+529993715501" style="text-decoration:none;align-self:center">+52 999 371 5501</a></div>
           <div><span class="i"><svg class="ico"><use href="#i-fb"/></svg></span><span style="align-self:center">Facebook</span></div>
         </div>
-        <div class="map"><iframe loading="lazy" title="Mapa de La Fondita de Celestún" src="https://maps.google.com/maps?q=La%20Fondita%20de%20Celest%C3%BAn%2C%20Calle%2043-B%20391%2C%20El%20Porvenir%2C%2097226%20M%C3%A9rida%2C%20Yuc.&z=16&output=embed"></iframe></div>
+        <div class="map" id="mapBox"><div class="map-ph" id="mapPh"><div><svg class="ico"><use href="#i-pin"/></svg><b>Mapa de Google Maps</b><br>Para proteger tu privacidad, el mapa se carga solo si lo permites (Google puede usar cookies).<br><button class="btn btn-navy" type="button" data-load-map>Mostrar mapa</button></div></div><template id="mapTpl"><iframe loading="lazy" title="Mapa de La Fondita de Celestún" src="https://maps.google.com/maps?q=La%20Fondita%20de%20Celest%C3%BAn%2C%20Calle%2043-B%20391%2C%20El%20Porvenir%2C%2097226%20M%C3%A9rida%2C%20Yuc.&z=16&output=embed"></iframe></template></div>
         <div class="btnrow">
           <a class="btn btn-navy" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=La%20Fondita%20de%20Celest%C3%BAn%2C%20Calle%2043-B%20391%2C%20El%20Porvenir%2C%2097226%20M%C3%A9rida%2C%20Yuc."><svg class="ico"><use href="#i-nav"/></svg> Cómo llegar</a>
           <a class="btn btn-coral" href="tel:+529993715501"><svg class="ico"><use href="#i-phone"/></svg> Llamar</a>
@@ -672,6 +724,11 @@ footer .big i{color:var(--gold)}
       <div>Todos los días · 12:00 – 6:00 p.m.<br>Solo efectivo</div>
       <div><a href="tel:+529993715501">+52 999 371 5501</a><br><a href="#inicio">↑ Volver arriba</a></div>
       <div class="credit">Fotografías ilustrativas de Unsplash.</div>
+    </div>
+    <div class="flegal">
+      <span>© 2026 La Fondita de Celestún. Todos los derechos reservados.</span>
+      <nav aria-label="Información legal"><a href="#aviso-de-privacidad">Aviso de privacidad</a><a href="#terminos-y-condiciones">Términos y condiciones</a><a href="#cookies">Cookies y datos</a><button type="button" data-clear-data>Borrar mis datos</button></nav>
+      <span class="safe"><svg class="ico"><use href="#i-shield"/></svg> Pago solo en efectivo en el restaurante. Esta página nunca te pedirá datos de tarjeta, contraseñas ni transferencias.</span>
     </div>
   </div>
 </footer>
@@ -703,6 +760,171 @@ footer .big i{color:var(--gold)}
 </aside>
 <div class="toast" id="toast"></div>
 <div class="lightbox" id="lightbox"><img alt=""></div>
+
+<!-- ===================== DOCUMENTOS LEGALES ===================== -->
+<div class="legal" id="legal" role="dialog" aria-modal="true" aria-labelledby="legalTitle" hidden>
+  <div class="legal-box">
+    <div class="legal-head">
+      <div class="legal-tabs" role="tablist">
+        <button data-doc="aviso-de-privacidad">Aviso de privacidad</button>
+        <button data-doc="terminos-y-condiciones">Términos y condiciones</button>
+        <button data-doc="cookies">Cookies y datos</button>
+      </div>
+      <button class="legal-x" id="legalClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="legal-body" id="legalBody">
+
+<!-- ---------- AVISO DE PRIVACIDAD ---------- -->
+<article class="doc" id="doc-aviso-de-privacidad">
+  <span class="eyebrow">Documento legal</span>
+  <h2 id="legalTitle">Aviso de privacidad integral</h2>
+  <p class="upd">Última actualización: 10 de diciembre de 2026</p>
+  <div class="tldr"><b>En resumen:</b> esta página <b>no envía tus datos a ningún servidor</b>. Lo que escribes (tu plato, tu nombre o tu encargo) se guarda solo en tu propio dispositivo para que no lo pierdas. El restaurante únicamente conoce tus datos cuando <b>tú nos llamas</b> para hacer un pedido o encargo, y los usa solo para atenderlo.</div>
+
+  <h3>1. Responsable de tus datos personales</h3>
+  <p><b>La Fondita de Celestún</b> (en adelante, “el Restaurante”), con domicilio en Calle 43-B 391, colonia El Porvenir, C.P. 97226, Mérida, Yucatán, México, y teléfono <a href="tel:+529993715501">+52 999 371 5501</a>, es responsable del tratamiento de los datos personales que nos proporciones, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás normativa aplicable.</p>
+
+  <h3>2. Datos personales que tratamos</h3>
+  <p>Cuando haces un pedido o un encargo por teléfono, podemos tratar:</p>
+  <ul>
+    <li><b>Datos de identificación y contacto:</b> nombre y número de teléfono.</li>
+    <li><b>Datos del pedido o encargo:</b> platillos, cantidades, fecha y hora para recoger o comer, y los comentarios que nos indiques.</li>
+  </ul>
+  <p><b>No solicitamos datos personales sensibles</b> ni datos bancarios o de tarjetas. Te pedimos no escribir información sensible en los campos de comentarios. Si tienes una alergia alimentaria, infórmalo directamente al ordenar por teléfono para que podamos atenderte.</p>
+
+  <h3>3. Cómo obtenemos tus datos</h3>
+  <p>Los obtenemos <b>directamente de ti</b>, cuando nos llamas o nos visitas. Los formularios de esta página (“Mi plato” y “Encarga tu Tinkixic”) <b>no envían información al Restaurante ni a terceros</b>: solo te ayudan a preparar tu pedido y lo guardan en el almacenamiento local de tu navegador para que lo tengas a la mano al llamar.</p>
+
+  <h3>4. Finalidades del tratamiento</h3>
+  <p>Usamos tus datos únicamente para las siguientes <b>finalidades necesarias</b>:</p>
+  <ul>
+    <li>Tomar, preparar y entregar tu pedido o encargo.</li>
+    <li>Comunicarnos contigo para confirmar disponibilidad, precio, fecha u hora de tu pedido o encargo.</li>
+    <li>Atender tus dudas, quejas o solicitudes.</li>
+  </ul>
+  <p><b>No usamos tus datos con fines publicitarios o de mercadotecnia</b>, ni los vendemos o rentamos.</p>
+
+  <h3>5. Transferencias de datos</h3>
+  <p>No transferimos tus datos personales a terceros, salvo cuando lo exija una autoridad competente o en los demás casos previstos por la ley, en los que no se requiere tu consentimiento.</p>
+
+  <h3>6. Servicios de terceros que usa esta página</h3>
+  <ul>
+    <li><b>Alojamiento web (GitHub Pages):</b> como cualquier sitio web, el servicio de alojamiento puede registrar datos técnicos de la visita, como la dirección IP y el tipo de navegador, por motivos de seguridad y funcionamiento.</li>
+    <li><b>Google Fonts:</b> la página carga tipografías desde servidores de Google, lo que implica que tu navegador se conecte con ellos.</li>
+    <li><b>Google Maps:</b> el mapa de ubicación solo se carga si lo aceptas o lo activas tú, y el botón “Cómo llegar” abre Google Maps. Google puede usar cookies propias conforme a su política de privacidad.</li>
+  </ul>
+  <p>Estos servicios se rigen por sus propios avisos de privacidad.</p>
+
+  <h3>7. Cookies y almacenamiento local</h3>
+  <p>Esta página <b>no usa cookies propias</b>. Usa el almacenamiento local de tu navegador para recordar tu plato, tus datos del formulario y tu preferencia sobre el mapa. Puedes borrar esta información en cualquier momento con el botón <b>“Borrar mis datos de este dispositivo”</b>. Consulta la pestaña <a href="#cookies">Cookies y datos</a> para ver el detalle.</p>
+
+  <h3>8. Tus derechos ARCO y revocación del consentimiento</h3>
+  <p>Tienes derecho a <b>Acceder</b> a tus datos personales, <b>Rectificarlos</b> si son inexactos, <b>Cancelarlos</b> cuando consideres que no se requieren para las finalidades señaladas, y <b>Oponerte</b> a su tratamiento (derechos ARCO). También puedes revocar el consentimiento que nos hayas otorgado o limitar el uso de tus datos.</p>
+  <p>Para ejercer estos derechos, comunícate al <a href="tel:+529993715501">+52 999 371 5501</a> o acude a nuestro domicilio dentro del horario de atención (todos los días, de 12:00 a 6:00 p.m.). Indica tu nombre, el derecho que deseas ejercer, una descripción clara de tu solicitud y un medio para responderte. Te responderemos en los plazos que establece la ley.</p>
+
+  <h3>9. Conservación de los datos</h3>
+  <p>Conservamos los datos de tu pedido o encargo solo el tiempo necesario para atenderlo y cumplir con las obligaciones legales aplicables. Después los eliminamos.</p>
+
+  <h3>10. Cambios a este aviso</h3>
+  <p>Este aviso puede actualizarse por cambios legales o en nuestros servicios. Cualquier cambio se publicará en esta misma página, con su fecha de actualización.</p>
+
+  <h3>11. Autoridad</h3>
+  <p>Si consideras que tu derecho a la protección de datos personales ha sido vulnerado, puedes acudir ante la autoridad competente en materia de protección de datos personales en México.</p>
+</article>
+
+<!-- ---------- TÉRMINOS Y CONDICIONES ---------- -->
+<article class="doc" id="doc-terminos-y-condiciones">
+  <span class="eyebrow">Documento legal</span>
+  <h2>Términos y condiciones de uso</h2>
+  <p class="upd">Última actualización: 10 de diciembre de 2026</p>
+  <div class="tldr"><b>En resumen:</b> esta página es informativa. Los pedidos se hacen <b>por teléfono</b> y quedan confirmados cuando el restaurante los acepta. El pago es <b>solo en efectivo, en el restaurante</b>. Esta página <b>nunca te pedirá datos de tarjeta ni transferencias</b>.</div>
+
+  <h3>1. Aceptación</h3>
+  <p>Al usar este sitio web aceptas estos términos y condiciones. Si no estás de acuerdo con ellos, te pedimos no utilizar el sitio.</p>
+
+  <h3>2. Naturaleza del sitio</h3>
+  <p>Este sitio ofrece información sobre <b>La Fondita de Celestún</b>: menú, precios, horario, ubicación y opiniones. También incluye herramientas para que prepares tu pedido o encargo. El sitio <b>no procesa pedidos ni pagos en línea</b>.</p>
+
+  <h3>3. Menú y precios</h3>
+  <ul>
+    <li>Los precios se muestran en pesos mexicanos (MXN) y corresponden a la carta del Restaurante.</li>
+    <li>El “total estimado” de “Mi plato” es solo una referencia. <b>El precio aplicable es el que el Restaurante te confirme al tomar tu pedido.</b></li>
+    <li>Los platillos marcados como “Precio a consultar” se cotizan directamente con el Restaurante.</li>
+    <li>Hacemos lo posible por mantener la información actualizada. Si encuentras algún error, avísanos y lo corregiremos.</li>
+  </ul>
+
+  <h3>4. Pedidos</h3>
+  <p>Un pedido existe <b>solo cuando lo haces por teléfono y el Restaurante lo confirma</b>. Todos los platillos están sujetos a disponibilidad, en especial los de la sección “Por temporada”.</p>
+
+  <h3>5. Encargos (Tinkixic)</h3>
+  <p>El Tinkixic se prepara sobre encargo, a partir de 3 kg. El formulario solo prepara un resumen. El encargo queda confirmado cuando el Restaurante acepta por teléfono la disponibilidad, el precio, la fecha y la hora.</p>
+
+  <h3>6. Pago</h3>
+  <p>El Restaurante <b>solo acepta pago en efectivo</b>, en su establecimiento. Ni el Restaurante ni este sitio te pedirán datos bancarios, números de tarjeta, contraseñas o pagos por adelantado a través de internet. <b>Si alguien te los pide a nombre de La Fondita de Celestún, no los proporciones.</b></p>
+
+  <h3>7. Alergias e indicaciones especiales</h3>
+  <p>Si tienes alguna alergia o restricción alimentaria, infórmalo al hacer tu pedido para que el Restaurante te indique qué opciones son adecuadas.</p>
+
+  <h3>8. Horario</h3>
+  <p>El horario publicado es de 12:00 a 6:00 p.m., todos los días. El indicador de “Abierto / Cerrado” se calcula automáticamente con la hora de Mérida y es solo una referencia. Ante cualquier duda, llama antes de visitarnos.</p>
+
+  <h3>9. Fotografías</h3>
+  <p>Las fotografías de platillos y paisajes son <b>ilustrativas</b> y se usan bajo la licencia de Unsplash. La presentación real de los platillos puede variar.</p>
+
+  <h3>10. Opiniones de clientes</h3>
+  <p>Las opiniones mostradas fueron publicadas por sus autores en Google Maps y se reproducen como referencia. Pertenecen a sus autores y reflejan su experiencia personal.</p>
+
+  <h3>11. Propiedad intelectual</h3>
+  <p>El nombre comercial “La Fondita de Celestún”, sus textos y el diseño de este sitio pertenecen a sus respectivos titulares. No está permitido copiarlos o usarlos con fines comerciales sin autorización.</p>
+
+  <h3>12. Enlaces a sitios de terceros</h3>
+  <p>Este sitio contiene enlaces a servicios de terceros, como Google Maps. No somos responsables de su contenido ni de sus políticas.</p>
+
+  <h3>13. Limitación de responsabilidad</h3>
+  <p>Procuramos que la información del sitio sea correcta, pero puede contener errores tipográficos o desactualizados. La información confirmada por el Restaurante al momento de tu pedido prevalece sobre la publicada en el sitio.</p>
+
+  <h3>14. Derechos del consumidor y legislación aplicable</h3>
+  <p>Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Nada de lo aquí previsto limita los derechos que te otorga la Ley Federal de Protección al Consumidor. Para cualquier controversia, las partes se someten a los tribunales competentes de Mérida, Yucatán, sin perjuicio de tu derecho a acudir a la Procuraduría Federal del Consumidor (PROFECO).</p>
+
+  <h3>15. Contacto</h3>
+  <p>La Fondita de Celestún · Calle 43-B 391, El Porvenir, C.P. 97226, Mérida, Yucatán · <a href="tel:+529993715501">+52 999 371 5501</a></p>
+</article>
+
+<!-- ---------- COOKIES Y DATOS ---------- -->
+<article class="doc" id="doc-cookies">
+  <span class="eyebrow">Transparencia</span>
+  <h2>Cookies y datos en tu dispositivo</h2>
+  <p class="upd">Última actualización: 10 de diciembre de 2026</p>
+  <p>Esta página <b>no usa cookies propias ni herramientas de rastreo o publicidad</b>. Solo guarda en tu navegador (almacenamiento local) la siguiente información, que <b>nunca sale de tu dispositivo</b>:</p>
+  <table class="ltable">
+    <thead><tr><th>Dato</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td>Tu plato (platillos y cantidades)</td><td>Que no pierdas tu pedido si cierras la página.</td></tr>
+      <tr><td>Nombre y notas del pedido</td><td>Tenerlos listos al llamar al restaurante.</td></tr>
+      <tr><td>Nombre y teléfono del encargo de Tinkixic</td><td>No tener que escribirlos de nuevo.</td></tr>
+      <tr><td>Tu preferencia sobre el mapa</td><td>Recordar si aceptaste cargar Google Maps.</td></tr>
+    </tbody>
+  </table>
+  <p><b>Servicios de terceros:</b> Google Fonts (tipografías) se carga al abrir la página. Google Maps solo se carga si lo aceptas, y puede usar cookies propias de Google.</p>
+  <div class="btnrow">
+    <button class="btn btn-coral" data-clear-data><svg class="ico"><use href="#i-trash"/></svg> Borrar mis datos de este dispositivo</button>
+    <button class="btn btn-line" data-reset-consent>Cambiar mi preferencia del mapa</button>
+  </div>
+</article>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===================== AVISO DE COOKIES ===================== -->
+<div class="consent" id="consent" role="region" aria-label="Aviso de privacidad y cookies" hidden>
+  <p><b>Tu privacidad importa.</b> Guardamos tu plato solo en tu dispositivo y no usamos cookies de rastreo. ¿Aceptas cargar el mapa de Google Maps (que puede usar cookies de Google)? <a href="#aviso-de-privacidad">Aviso de privacidad</a></p>
+  <div class="consent-btns">
+    <button class="btn btn-line" data-consent="basic">Solo lo necesario</button>
+    <button class="btn btn-navy" data-consent="all">Aceptar</button>
+  </div>
+</div>
+
 
 <script>
 /* ===================== FOTOS (incrustadas) ===================== */
@@ -975,7 +1197,8 @@ function renderOrder(){const count=order.reduce((s,l)=>s+l.q,0);const bd=$('#bad
   <div class="qty"><button data-dec="${l.k}" aria-label="Quitar uno">−</button><b>${l.q}</b><button data-inc="${l.k}" aria-label="Agregar uno">+</button></div>
   <button class="rm" data-rm="${l.k}">Quitar</button></div>`}).join('')+
   `<div class="fields"><div><label for="oName">Tu nombre</label><input id="oName" placeholder="¿A nombre de quién?" value="${esc(localStorage.getItem('fondita_name')||'')}"></div>
-   <div><label for="oNote">Notas para tu pedido</label><textarea id="oNote" rows="2" placeholder="Ej. sin cebolla, salsa aparte…">${esc(localStorage.getItem('fondita_note')||'')}</textarea></div></div>`;
+   <div><label for="oNote">Notas para tu pedido</label><textarea id="oNote" rows="2" placeholder="Ej. sin cebolla, salsa aparte…">${esc(localStorage.getItem('fondita_note')||'')}</textarea></div>
+   <p class="privnote"><svg class="ico"><use href="#i-shield"/></svg><span>Tus datos se quedan en este dispositivo; no se envían a ningún lado. <a href="#aviso-de-privacidad" onclick="closeDr()">Aviso de privacidad</a></span></p></div>`;
  const tot=order.reduce((s,l)=>{const u=unit(l);return s+(u!=null?u*l.q:0)},0);$('#total').textContent=money(tot);
  const pend=order.filter(l=>unit(l)==null).length;$('#pend').textContent=pend?`* ${pend} platillo(s) con precio por confirmar con el restaurante.`:'';
  $('#sendWa').classList.toggle('off',!order.length)}
@@ -993,7 +1216,7 @@ const dr=$('#drawer'),veil=$('#veil');
 function openDr(){renderOrder();dr.classList.add('on');veil.classList.add('on')}
 function closeDr(){dr.classList.remove('on');veil.classList.remove('on')}
 $('#plateBtn').onclick=openDr;$$('[data-open-order]').forEach(b=>b.onclick=openDr);$('#closeDr').onclick=closeDr;veil.onclick=closeDr;
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeDr();$('#lightbox').classList.remove('on')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeDr();closeLegal();$('#lightbox').classList.remove('on')}});
 renderOrder();
 
 /* ===================== OPINIONES ===================== */
@@ -1003,6 +1226,27 @@ const rt=$('#rvTrack'),step=()=>rt.querySelector('.rv').offsetWidth+18;
 $('#rvNext').onclick=()=>rt.scrollBy({left:step(),behavior:'smooth'});$('#rvPrev').onclick=()=>rt.scrollBy({left:-step(),behavior:'smooth'});
 let auto=setInterval(()=>{rt.scrollLeft+rt.clientWidth>=rt.scrollWidth-10?rt.scrollTo({left:0,behavior:'smooth'}):rt.scrollBy({left:step(),behavior:'smooth'})},5500);
 rt.addEventListener('pointerenter',()=>clearInterval(auto));
+
+/* ===================== LEGAL, PRIVACIDAD Y CONSENTIMIENTO ===================== */
+const DOCS=['aviso-de-privacidad','terminos-y-condiciones','cookies'],legal=$('#legal');let legalBack=null;
+function showDoc(d){legalBack??=scrollY;legal.hidden=false;document.body.style.overflow='hidden';
+ $$('.legal-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.doc===d));$$('.doc').forEach(a=>a.classList.toggle('on',a.id==='doc-'+d));$('#legalBody').scrollTop=0;$('#legalClose').focus()}
+function closeLegal(){if(legal.hidden)return;legal.hidden=true;document.body.style.overflow='';if(DOCS.includes(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);if(legalBack!=null)scrollTo(0,legalBack);legalBack=null}
+function route(){const d=location.hash.slice(1);if(DOCS.includes(d))showDoc(d)}
+addEventListener('hashchange',route);route();
+$$('.legal-tabs button').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.doc);showDoc(b.dataset.doc)});
+$('#legalClose').onclick=closeLegal;legal.addEventListener('click',e=>{if(e.target===legal)closeLegal()});
+function loadMap(){const box=$('#mapBox');if(box.querySelector('iframe'))return;box.innerHTML=$('#mapTpl').innerHTML}
+function setConsent(v){localStorage.setItem('fondita_consent',v);$('#consent').hidden=true;if(v==='all')loadMap()}
+const consent=localStorage.getItem('fondita_consent');
+if(consent==='all')loadMap();else if(!consent)setTimeout(()=>$('#consent').hidden=false,1200);
+$$('[data-consent]').forEach(b=>b.onclick=()=>{setConsent(b.dataset.consent);toast(b.dataset.consent==='all'?'Preferencias guardadas: mapa activado':'Preferencias guardadas: solo lo necesario')});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-load-map]')){loadMap()}
+ if(e.target.closest('[data-reset-consent]')){localStorage.removeItem('fondita_consent');closeLegal();$('#consent').hidden=false}
+ if(e.target.closest('[data-clear-data]')){if(!confirm('¿Borrar de este dispositivo tu plato, tus datos de los formularios y tus preferencias?'))return;
+  Object.keys(localStorage).filter(k=>k.startsWith('fondita_')).forEach(k=>localStorage.removeItem(k));
+  order=[];['tkName','tkPhone'].forEach(id=>$('#'+id).value='');renderOrder();toast('Listo: borramos tus datos de este dispositivo')}});
 
 /* ===================== ANIMACIONES ===================== */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
