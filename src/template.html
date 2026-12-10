@@ -246,6 +246,8 @@ a{color:inherit}
 .kg button:hover{background:var(--turq);color:#fff}
 .kg input{text-align:center;font-weight:800}
 .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.tk-sum{background:var(--foam);border:1.5px dashed var(--sea);border-radius:14px;padding:16px;animation:slidein .4s}
+.tk-sum pre{white-space:pre-wrap;font:inherit;font-size:.95rem;color:var(--ink);margin-top:8px;line-height:1.55}
 .formmsg{font-size:.88rem;font-weight:700;color:var(--coral);min-height:1.2em}
 
 /* ---------- REVIEWS ---------- */
@@ -311,8 +313,9 @@ footer .big i{color:var(--gold)}
 
 /* ---------- FLOATING WHATSAPP ---------- */
 .wa-fab{position:fixed;left:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:10px;text-decoration:none}
-.wa-fab .circle{width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(37,211,102,.7);position:relative;transition:.25s}
-.wa-fab .circle::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ping 2.2s infinite}
+.wa-fab .circle{width:60px;height:60px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(232,96,60,.75);position:relative;transition:.25s}
+.wa-fab .circle .ico{width:28px;height:28px}
+.wa-fab .circle::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--coral);animation:ping 2.2s infinite}
 .wa-fab:hover .circle{transform:scale(1.08) rotate(-8deg)}
 .wa-fab .lbl{background:#fff;color:var(--ink);font-weight:700;font-size:.88rem;padding:9px 14px;border-radius:999px;box-shadow:var(--shadow);opacity:0;transform:translateX(-10px);transition:.3s;pointer-events:none;white-space:nowrap}
 .wa-fab:hover .lbl,.wa-fab.hello .lbl{opacity:1;transform:none}
@@ -353,7 +356,7 @@ footer .big i{color:var(--gold)}
 .pend{font-size:.8rem;color:var(--muted);font-weight:700}
 .cash{display:flex;gap:8px;align-items:center;background:#fff6dd;color:#7a5a10;font-weight:700;font-size:.86rem;padding:10px 12px;border-radius:12px;margin:10px 0 12px}
 .send{width:100%;justify-content:center}
-.send[disabled]{opacity:.45;pointer-events:none}
+.send.off{opacity:.45;pointer-events:none}
 .mini-row{display:flex;gap:8px;margin-top:8px}
 .mini-row .btn{flex:1;justify-content:center;padding:11px 10px;font-size:.88rem;background:var(--foam);color:var(--navy)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,calc(100% + 40px));background:var(--navy);color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;z-index:300;transition:.4s cubic-bezier(.3,1.5,.5,1);box-shadow:var(--shadow);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
@@ -563,9 +566,9 @@ footer .big i{color:var(--gold)}
   <div class="wrap">
     <span class="eyebrow reveal">Por temporada</span>
     <h2 class="h2 reveal">¿Qué hay <i>hoy</i>?</h2>
-    <p class="sub reveal">Estos platillos dependen de la temporada. Pregúntanos por WhatsApp cuáles tenemos disponibles hoy antes de venir o de hacer tu pedido.</p>
+    <p class="sub reveal">Estos platillos dependen de la temporada. Llámanos para preguntar cuáles tenemos disponibles hoy antes de venir o de hacer tu pedido.</p>
     <div class="s-grid" id="seasonGrid"></div>
-    <a class="btn btn-wa reveal" id="askToday" target="_blank" rel="noopener"><svg class="ico" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg> Preguntar qué hay hoy</a>
+    <a class="btn btn-gold reveal" href="tel:+529993715501"><svg class="ico"><use href="#i-phone"/></svg> Llamar para preguntar qué hay hoy</a>
   </div>
 </section>
 
@@ -579,7 +582,7 @@ footer .big i{color:var(--gold)}
       <div class="tk-form">
         <span class="eyebrow">Formulario de encargo</span>
         <h2 class="h2">Encarga tu <i>Tinkixic</i></h2>
-        <p class="sub" style="font-size:.97rem">Llena los datos y envíanos tu encargo por WhatsApp. El restaurante te confirmará disponibilidad y precio.</p>
+        <p class="sub" style="font-size:.97rem">Llena los datos para preparar tu encargo y luego llámanos para dictarlo. El restaurante te confirmará disponibilidad y precio.</p>
         <form class="form" id="tkForm" novalidate>
           <div class="full"><label>Tipo de Tinkixic</label>
             <div class="seg"><label><input type="radio" name="tipo" value="Del Chef" checked><span>Del Chef</span></label><label><input type="radio" name="tipo" value="Con Mariscos"><span>Con Mariscos</span></label></div></div>
@@ -591,7 +594,9 @@ footer .big i{color:var(--gold)}
           <div class="full"><label for="tkPhone">Teléfono</label><input id="tkPhone" type="tel" placeholder="10 dígitos" required></div>
           <div class="full"><label for="tkNote">Comentarios (opcional)</label><textarea id="tkNote" rows="2" placeholder="Ej. número de personas, indicaciones…"></textarea></div>
           <p class="formmsg full" id="tkMsg"></p>
-          <button class="btn btn-wa full" style="justify-content:center" type="submit"><svg class="ico" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg> Enviar encargo por WhatsApp</button>
+          <button class="btn btn-navy full" style="justify-content:center" type="submit">Preparar mi encargo</button>
+          <div class="tk-sum full" id="tkSum" hidden><b>Tu encargo, listo para dictar por teléfono:</b><pre id="tkSumTxt"></pre>
+            <div class="btnrow" style="margin-top:12px"><a class="btn btn-coral" href="tel:+529993715501"><svg class="ico"><use href="#i-phone"/></svg> Llamar: 999 371 5501</a><button type="button" class="btn btn-line" id="tkCopy"><svg class="ico"><use href="#i-copy"/></svg> Copiar</button></div></div>
         </form>
       </div>
     </div>
@@ -652,7 +657,6 @@ footer .big i{color:var(--gold)}
         <div class="btnrow">
           <a class="btn btn-navy" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=La%20Fondita%20de%20Celest%C3%BAn%2C%20Calle%2043-B%20391%2C%20El%20Porvenir%2C%2097226%20M%C3%A9rida%2C%20Yuc."><svg class="ico"><use href="#i-nav"/></svg> Cómo llegar</a>
           <a class="btn btn-coral" href="tel:+529993715501"><svg class="ico"><use href="#i-phone"/></svg> Llamar</a>
-          <a class="btn btn-wa" data-wa="general" target="_blank" rel="noopener"><svg class="ico" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg> WhatsApp</a>
         </div>
       </div>
     </div>
@@ -673,8 +677,8 @@ footer .big i{color:var(--gold)}
 </footer>
 
 <!-- WHATSAPP FLOTANTE -->
-<a class="wa-fab" id="waFab" data-wa="general" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-  <span class="circle"><svg width="32" height="32" style="color:#fff"><use href="#i-wa"/></svg></span><span class="lbl">¿Dudas o reservaciones? Escríbenos</span>
+<a class="wa-fab" id="waFab" href="tel:+529993715501" aria-label="Llamar al restaurante">
+  <span class="circle"><svg class="ico"><use href="#i-phone"/></svg></span><span class="lbl">¿Dudas o reservaciones? Llámanos</span>
 </a>
 
 <!-- PEDIDO -->
@@ -683,17 +687,17 @@ footer .big i{color:var(--gold)}
   <div class="dr-head"><div class="photo" data-bg="camarones"></div>
     <button class="x" id="closeDr" aria-label="Cerrar">✕</button>
     <h3><svg><use href="#plate"/></svg> Mi plato</h3>
-    <p>Arma tu pedido y envíalo al restaurante.</p>
+    <p>Arma tu pedido y llámanos para dictarlo.</p>
   </div>
   <div class="dr-body" id="drBody"></div>
   <div class="dr-foot">
     <div class="total"><span>Total estimado</span><b id="total">$0</b></div>
     <div class="pend" id="pend"></div>
     <div class="cash"><svg class="ico"><use href="#i-cash"/></svg> Recuerda: solo aceptan pago en efectivo.</div>
-    <button class="btn btn-wa send" id="sendWa" disabled><svg class="ico" style="fill:currentColor;stroke:none"><use href="#i-wa"/></svg> Enviar pedido por WhatsApp</button>
+    <a class="btn btn-coral send" id="sendWa" href="tel:+529993715501"><svg class="ico"><use href="#i-phone"/></svg> Llamar para ordenar: 999 371 5501</a>
+    <p class="pend" style="text-align:center;margin-top:6px">Ten tu plato a la mano y díctalo por teléfono.</p>
     <div class="mini-row">
-      <button class="btn" id="copyOrder"><svg class="ico"><use href="#i-copy"/></svg> Copiar</button>
-      <a class="btn" href="tel:+529993715501"><svg class="ico"><use href="#i-phone"/></svg> Llamar</a>
+      <button class="btn" id="copyOrder"><svg class="ico"><use href="#i-copy"/></svg> Copiar resumen del pedido</button>
     </div>
   </div>
 </aside>
@@ -711,7 +715,6 @@ const ALL=MENU.flatMap(c=>c.items.map(i=>({...i,cat:c.cat})));
 const byId=Object.fromEntries(ALL.map(i=>[i.id,i]));
 const findItem=n=>ALL.find(i=>i.name===n);
 const CAT_IMG={'Especialidades del Chef':'camarones','Sopas y Caldos':'caldo','Chilpacholes':'cazuela','Pescados':'pescado','Paella':'paella','Pastas':'pasta','Kids Menu':'hamburguesa','Por Temporada':'pulpo','Platos Fuertes de Filete':'filete','Cócteles':'camaron2','Ceviches':'mojo'};
-const WA='529993715501';
 
 /* ===================== OPINIONES (textos publicados en Google Maps) ===================== */
 const REVIEWS=[
@@ -729,7 +732,6 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const money=n=>'$'+n.toLocaleString('es-MX');
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)}
 const PLATE_SVG='<svg><use href="#plate"/></svg>';
 
@@ -746,7 +748,6 @@ $$('#navlinks a').forEach(a=>a.onclick=()=>$('#navlinks').classList.remove('on')
  const mq=$('#mq');mq.innerHTML+=mq.innerHTML;})();
 
 /* ===================== WHATSAPP general / calificar ===================== */
-$$('[data-wa="general"]').forEach(a=>a.href=waLink('¡Hola, La Fondita de Celestún! Tengo una pregunta: '));
 setTimeout(()=>{$('#waFab').classList.add('hello');setTimeout(()=>$('#waFab').classList.remove('hello'),4000)},3500);
 $('#rateBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('La Fondita de Celestún, Calle 43-B 391, El Porvenir, 97226 Mérida, Yuc.');
 
@@ -809,7 +810,6 @@ function markDone(b){b.classList.add('done');b.textContent='✓';setTimeout(()=>
 const SEASON=MENU.find(c=>c.cat==='Por Temporada').items;
 $('#seasonGrid').innerHTML=SEASON.map(i=>`<div class="s-item reveal"><div><b>${esc(i.name)}</b><small>${esc(i.desc||'Pregunta disponibilidad')}</small></div><div class="srow"><span class="pr">${i.price!=null?money(i.price):'Consultar'}</span><button class="add" data-add="${i.id}" aria-label="Agregar ${esc(i.name)}">+</button></div></div>`).join('');
 $('#seasonGrid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){addItem(b.dataset.add,false,b);markDone(b)}});
-$('#askToday').href=waLink('¡Hola, La Fondita de Celestún! ¿Qué platillos de temporada tienen disponibles hoy? ('+SEASON.map(i=>i.name).join(', ')+')');
 
 /* ===================== TINKIXIC ===================== */
 (function(){const {date}=meridaNow();const d=$('#tkDate');d.min=date;d.value=date;
@@ -825,7 +825,9 @@ $('#askToday').href=waLink('¡Hola, La Fondita de Celestún! ¿Qué platillos de
   if(phone.length<10)bad.push(['tkPhone','Escribe un teléfono de 10 dígitos.']);
   if(bad.length){bad.forEach(([id])=>$('#'+id).classList.add('err'));msg.textContent=bad[0][1];return}
   msg.textContent='';const tipo=$('input[name="tipo"]:checked').value;const [Y,M,D]=date.split('-');const t=$('#tkTime').selectedOptions[0].text;const note=$('#tkNote').value.trim();
-  window.open(waLink(`¡Hola, La Fondita de Celestún! Quiero encargar un Tinkixic 🐟\n\n• Tipo: ${tipo}\n• Kilos: ${kg} kg\n• Fecha: ${D}/${M}/${Y}\n• Hora: ${t}\n• Nombre: ${name}\n• Teléfono: ${phone}${note?'\n• Comentarios: '+note:''}\n\n¿Me confirman disponibilidad y precio? ¡Gracias!`),'_blank');toast('Abriendo WhatsApp…')});
+  const txt=`Encargo de Tinkixic\n• Tipo: ${tipo}\n• Kilos: ${kg} kg\n• Fecha: ${D}/${M}/${Y}\n• Hora: ${t}\n• Nombre: ${name}\n• Teléfono: ${phone}${note?'\n• Comentarios: '+note:''}`;
+  $('#tkSumTxt').textContent=txt;const box=$('#tkSum');box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'center'});toast('Encargo listo: llámanos para dictarlo')});
+ $('#tkCopy').onclick=()=>navigator.clipboard?.writeText($('#tkSumTxt').textContent).then(()=>toast('Encargo copiado'),()=>toast('No se pudo copiar'));
 })();
 
 /* ===================== PEDIDO (plato) ===================== */
@@ -848,7 +850,7 @@ function renderOrder(){const count=order.reduce((s,l)=>s+l.q,0);const bd=$('#bad
    <div><label for="oNote">Notas para tu pedido</label><textarea id="oNote" rows="2" placeholder="Ej. sin cebolla, salsa aparte…">${esc(localStorage.getItem('fondita_note')||'')}</textarea></div></div>`;
  const tot=order.reduce((s,l)=>{const u=unit(l);return s+(u!=null?u*l.q:0)},0);$('#total').textContent=money(tot);
  const pend=order.filter(l=>unit(l)==null).length;$('#pend').textContent=pend?`* ${pend} platillo(s) con precio por confirmar con el restaurante.`:'';
- $('#sendWa').disabled=!order.length}
+ $('#sendWa').classList.toggle('off',!order.length)}
 $('#drBody').addEventListener('click',e=>{const t=e.target;let k;
  if(k=t.dataset.inc)order.find(l=>l.k===k).q++;
  else if(k=t.dataset.dec){const l=order.find(l=>l.k===k);l.q--;if(l.q<1)order=order.filter(x=>x!==l)}
@@ -857,8 +859,7 @@ $('#drBody').addEventListener('input',e=>{if(e.target.id==='oName')localStorage.
 function orderText(){const name=(localStorage.getItem('fondita_name')||'').trim(),note=(localStorage.getItem('fondita_note')||'').trim();
  const lines=order.map(l=>{const i=byId[l.id],u=unit(l);return `• ${l.q} x ${i.name}${l.o?' ('+i.opt.label+')':''} — ${u!=null?money(u*l.q):'precio por confirmar'}`});
  const tot=order.reduce((s,l)=>{const u=unit(l);return s+(u!=null?u*l.q:0)},0);
- return `¡Hola, La Fondita de Celestún! 🦐 Quiero hacer un pedido:\n\n${lines.join('\n')}\n\nTotal estimado: ${money(tot)}${order.some(l=>unit(l)==null)?' (+ platillos por confirmar)':''}${name?'\nA nombre de: '+name:''}${note?'\nNotas: '+note:''}\n\nPago en efectivo. ¡Gracias!`}
-$('#sendWa').onclick=()=>window.open(waLink(orderText()),'_blank');
+ return `Mi pedido en La Fondita de Celestún:\n\n${lines.join('\n')}\n\nTotal estimado: ${money(tot)}${order.some(l=>unit(l)==null)?' (+ platillos por confirmar)':''}${name?'\nA nombre de: '+name:''}${note?'\nNotas: '+note:''}\nPago en efectivo.`}
 $('#copyOrder').onclick=()=>{if(!order.length)return toast('Tu plato está vacío');navigator.clipboard?.writeText(orderText()).then(()=>toast('Pedido copiado'),()=>toast('No se pudo copiar'))};
 const dr=$('#drawer'),veil=$('#veil');
 function openDr(){renderOrder();dr.classList.add('on');veil.classList.add('on')}
